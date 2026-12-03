@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agentic AI Security Discovery Playbook | Interactive Infographic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+        
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F4F7FA;
+            color: #0F172A;
+        }
+        
+        .font-mono-code {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px;
+            max-height: 400px;
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 360px;
+            }
+        }
+
+        .plotly-container {
+            position: relative;
+            width: 100%;
+            max-width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            height: 380px;
+            max-height: 450px;
+        }
+
+        .card-elevation {
+            background: #FFFFFF;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.06), 0 2px 4px -2px rgba(15, 23, 42, 0.04);
+            border: 1px solid #E2E8F0;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card-elevation:hover {
+            box-shadow: 0 10px 15px -3px rgba(0, 82, 204, 0.08), 0 4px 6px -4px rgba(0, 82, 204, 0.05);
+        }
+
+        .nav-pill.active {
+            background-color: #0052CC;
+            color: #FFFFFF;
+        }
+
+        .ref-tag {
+            display: inline-block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.68rem;
+            font-weight: 600;
+            line-height: 1.1;
+            padding: 0.1rem 0.35rem;
+            border-radius: 0.25rem;
+            background-color: rgba(0, 82, 204, 0.1);
+            color: #0052CC;
+            text-decoration: none;
+            vertical-align: baseline;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .ref-tag:hover {
+            background-color: #0052CC;
+            color: #FFFFFF;
+        }
+
+        .ref-tag-light {
+            display: inline-block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.68rem;
+            font-weight: 600;
+            line-height: 1.1;
+            padding: 0.1rem 0.35rem;
+            border-radius: 0.25rem;
+            background-color: rgba(0, 184, 217, 0.22);
+            color: #79F2C0;
+            text-decoration: none;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .ref-tag-light:hover {
+            background-color: #00B8D9;
+            color: #0A2540;
+        }
+
+        li:target {
+            background-color: #EFF6FF;
+            border-left: 3px solid #0052CC;
+            padding-left: 0.5rem;
+            border-radius: 0.25rem;
+        }
+    </style>
+<meta name="description" content="A practitioner playbook for agentic AI security discovery, architecture and governance.">
+</head>
+<body class="antialiased selection:bg-[#00B8D9] selection:text-white">
+<div style="background:#090e19;color:white;padding:12px 24px"><a href="../../#research" style="color:#72e5de;font-weight:700">← Quantum Sentinel · Blog archive</a></div>
+
+    <nav class="sticky top-0 z-50 bg-[#0A2540]/95 backdrop-blur-md text-white border-b border-[#0052CC]/40 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center space-x-3">
+                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-gradient-to-br from-[#0052CC] to-[#00B8D9] font-bold text-white text-sm">AI</span>
+                    <span class="font-bold tracking-tight text-sm sm:text-base">Agentic Security Engineering</span>
+                </div>
+                <div class="hidden lg:flex space-x-1 text-xs font-semibold">
+                    <a href="#imperative" class="nav-pill px-2.5 py-2 rounded-md hover:bg-[#0052CC]/60 transition">1. The Shift</a>
+                    <a href="#domains" class="nav-pill px-2.5 py-2 rounded-md hover:bg-[#0052CC]/60 transition">2. 9 Domains</a>
+                    <a href="#architecture" class="nav-pill px-2.5 py-2 rounded-md hover:bg-[#0052CC]/60 transition">3. Architecture</a>
+                    <a href="#patterns" class="nav-pill px-2.5 py-2 rounded-md hover:bg-[#0052CC]/60 transition">4. Patterns &amp; Myths</a>
+                    <a href="#reg-gaps" class="nav-pill px-2.5 py-2 rounded-md hover:bg-[#0052CC]/60 transition">5. Compliance &amp; Failure Gaps</a>
+                    <a href="#ciso" class="nav-pill px-2.5 py-2 rounded-md hover:bg-[#0052CC]/60 transition">6. CISO Alignment</a>
+                    <a href="#references" class="nav-pill px-2.5 py-2 rounded-md hover:bg-[#0052CC]/60 transition">7. References</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="bg-gradient-to-br from-[#0A2540] via-[#003380] to-[#0052CC] text-white py-14 sm:py-20 border-b-4 border-[#00B8D9]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-4xl">
+                <div class="inline-flex items-center space-x-2 bg-[#00B8D9]/20 border border-[#00B8D9]/50 rounded-full px-3.5 py-1 text-xs font-semibold tracking-wider uppercase text-[#79F2C0] mb-5">
+                    <span>Practitioner Playbook &amp; Reference Guide</span>
+                    <span>•</span>
+                    <span>2026 Empirical Edition</span>
+                </div>
+                <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-6">
+                    Agentic AI Security Discovery &amp; Safe Implementation
+                </h1>
+                <p class="text-lg sm:text-xl text-slate-200 leading-relaxed mb-8">
+                    Agentic AI replaces deterministic code paths with probabilistic reasoning loops that select tools and act at machine speed. Because <strong class="text-[#79F2C0]">0 of the 10 OWASP Agentic Risks (ASI01–ASI10)</strong> <a href="#ref-6" class="ref-tag-light">[6]</a> are solved inside the foundation model or system prompt, durable security lives in orchestrators, typed tool boundaries, Non-Human Identities, sandboxes, and approval gates.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-8">
+                <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl p-5">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="text-xs uppercase tracking-wider text-[#00B8D9] font-bold">Adoption vs. Governance</span>
+                        <a href="#ref-11" class="ref-tag-light">[11]</a>
+                    </div>
+                    <div class="text-3xl sm:text-4xl font-extrabold text-white">74% <span class="text-lg font-normal text-slate-300">vs</span> 21%</div>
+                    <p class="text-xs text-slate-300 mt-2">Enterprises expecting AI agent adoption by 2027 vs. those with mature governance today <a href="#ref-11" class="ref-tag-light">[11]</a>.</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl p-5">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="text-xs uppercase tracking-wider text-[#FF5630] font-bold">Project Cancellation Risk</span>
+                        <a href="#ref-11" class="ref-tag-light">[11]</a>
+                    </div>
+                    <div class="text-3xl sm:text-4xl font-extrabold text-white">&gt;40%</div>
+                    <p class="text-xs text-slate-300 mt-2">Agentic AI projects projected to be canceled by end of 2027 due to unclear ROI or weak controls <a href="#ref-11" class="ref-tag-light">[11]</a>.</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl p-5">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="text-xs uppercase tracking-wider text-[#FFAB00] font-bold">Model-Only Security</span>
+                        <a href="#ref-6" class="ref-tag-light">[6]</a>
+                    </div>
+                    <div class="text-3xl sm:text-4xl font-extrabold text-white">0 / 10</div>
+                    <p class="text-xs text-slate-300 mt-2">OWASP ASI01–ASI10 risks reliably fixed by system prompts alone without architectural controls <a href="#ref-6" class="ref-tag-light">[6]</a>.</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl p-5">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="text-xs uppercase tracking-wider text-[#36B37E] font-bold">CCM Execution Gap</span>
+                        <a href="#ref-15" class="ref-tag-light">[15]</a>
+                    </div>
+                    <div class="text-3xl sm:text-4xl font-extrabold text-white">94% <span class="text-lg font-normal text-slate-300">vs</span> 28%</div>
+                    <p class="text-xs text-slate-300 mt-2">Leaders valuing Continuous Controls Monitoring vs. actual implementation achieved by 2026 <a href="#ref-15" class="ref-tag-light">[15]</a>.</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
+
+        <section id="imperative" class="scroll-mt-20">
+            <div class="mb-8">
+                <span class="text-xs font-bold uppercase tracking-widest text-[#0052CC]">Section 01 • Mindset &amp; Risk Shift</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0A2540] mt-1">Why Agentic Engineering Breaks Traditional Security Mindsets</h2>
+                <p class="text-slate-600 mt-3 max-w-4xl leading-relaxed">
+                    Conventional security tools—static SOAR playbooks, signature SAST rules, and CI/CD pipelines—assume developers enumerate every branch upfront. In an agentic loop, untrusted logs, tickets, and repository files enter the reasoning context alongside instructions, creating dynamic blast radii and model-tool drift <a href="#ref-6" class="ref-tag">[6]</a> <a href="#ref-19" class="ref-tag">[19]</a>.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <div class="card-elevation p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2">
+                            <h3 class="text-lg font-bold text-[#0A2540]">The Enterprise Governance &amp; Visibility Deficit</h3>
+                            <span class="text-xs text-slate-500 whitespace-nowrap">Sources: <a href="#ref-11" class="ref-tag">[11]</a> <a href="#ref-14" class="ref-tag">[14]</a> <a href="#ref-15" class="ref-tag">[15]</a></span>
+                        </div>
+                        <p class="text-sm text-slate-600 mt-1 mb-4">
+                            Survey benchmarks reveal a stark disconnect between rapid agentic experimentation (74%) and foundational governance (21%), visibility (25%), and CCM execution (28%).
+                        </p>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="governanceGapChart"></canvas>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-4 border-t border-slate-100 pt-3">
+                        <strong>Key Takeaway:</strong> While 74% of enterprises plan agent deployments <a href="#ref-11" class="ref-tag">[11]</a>, only 21% have mature governance <a href="#ref-11" class="ref-tag">[11]</a> and 25% have full visibility into internal AI usage <a href="#ref-14" class="ref-tag">[14]</a>—making discovery guardrails mandatory.
+                    </p>
+                </div>
+
+                <div class="card-elevation p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2">
+                            <h3 class="text-lg font-bold text-[#0A2540]">Realistic Operational Impact: AI Triage &amp; Automation</h3>
+                            <span class="text-xs text-slate-500 whitespace-nowrap">Sources: <a href="#ref-12" class="ref-tag">[12]</a> <a href="#ref-18" class="ref-tag">[18]</a></span>
+                        </div>
+                        <p class="text-sm text-slate-600 mt-1 mb-4">
+                            Calibrating customer ROI expectations prevents pilot cancellation. Service-desk parallels and SOC studies show acknowledgment speed (50–70%) outpaces resolution speed (25–40%) <a href="#ref-18" class="ref-tag">[18]</a>.
+                        </p>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="roiRealityChart"></canvas>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-4 border-t border-slate-100 pt-3">
+                        <strong>Key Takeaway:</strong> Unaided AI gets ~30% of consequential security verdicts right <a href="#ref-18" class="ref-tag">[18]</a>. Pairing deterministic code nodes with an "AI SOC + Human Ally" yields sustainable 25–40% MTTR drops at 12–18 months <a href="#ref-18" class="ref-tag">[18]</a>.
+                    </p>
+                </div>
+            </div>
+
+            <div class="card-elevation p-6 overflow-x-auto">
+                <h3 class="text-lg font-bold text-[#0A2540] mb-4">Traditional Software vs. Agentic Security Workflows</h3>
+                <table class="min-w-full text-left text-sm">
+                    <thead class="bg-[#0A2540] text-white text-xs uppercase">
+                        <tr>
+                            <th class="py-3 px-4 rounded-tl-lg">Engineering Dimension</th>
+                            <th class="py-3 px-4">Traditional Deterministic Software</th>
+                            <th class="py-3 px-4">Agentic AI Security Workflows</th>
+                            <th class="py-3 px-4 rounded-tr-lg">Required Mindset Shift</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200">
+                        <tr class="hover:bg-slate-50">
+                            <td class="py-3.5 px-4 font-bold text-[#0052CC]">Control Flow</td>
+                            <td class="py-3.5 px-4 text-slate-600">Enumerated DAGs, <code class="font-mono-code text-xs bg-slate-100 px-1 rounded">if-then-else</code> playbooks</td>
+                            <td class="py-3.5 px-4 text-slate-700">Probabilistic reasoning loop selecting tools dynamically <a href="#ref-4" class="ref-tag">[4]</a></td>
+                            <td class="py-3.5 px-4 font-medium text-[#0A2540]">Keep queries/mutations in code nodes; isolate LLM to judgment <a href="#ref-4" class="ref-tag">[4]</a></td>
+                        </tr>
+                        <tr class="hover:bg-slate-50">
+                            <td class="py-3.5 px-4 font-bold text-[#0052CC]">Trust Boundary</td>
+                            <td class="py-3.5 px-4 text-slate-600">Clear separation of code and sanitized input</td>
+                            <td class="py-3.5 px-4 text-slate-700">Untrusted tickets, logs &amp; RAG text enter prompt context <a href="#ref-19" class="ref-tag">[19]</a></td>
+                            <td class="py-3.5 px-4 font-medium text-[#0A2540]">Treat all retrieved text as untrusted; lock plans pre-read <a href="#ref-6" class="ref-tag">[6]</a></td>
+                        </tr>
+                        <tr class="hover:bg-slate-50">
+                            <td class="py-3.5 px-4 font-bold text-[#0052CC]">Identity &amp; Scope</td>
+                            <td class="py-3.5 px-4 text-slate-600">Static service accounts or inherited user RBAC</td>
+                            <td class="py-3.5 px-4 text-slate-700">Autonomous multi-tool delegation chains (ASI03) <a href="#ref-6" class="ref-tag">[6]</a></td>
+                            <td class="py-3.5 px-4 font-medium text-[#0A2540]">Per-agent NHI Client IDs; enforce <code class="font-mono-code text-xs bg-slate-100 px-1 rounded">user ∩ agent</code> server-side <a href="#ref-20" class="ref-tag">[20]</a></td>
+                        </tr>
+                        <tr class="hover:bg-slate-50">
+                            <td class="py-3.5 px-4 font-bold text-[#0052CC]">Testing &amp; CI/CD</td>
+                            <td class="py-3.5 px-4 text-slate-600">Deterministic unit tests and static exit codes</td>
+                            <td class="py-3.5 px-4 text-slate-700">Non-deterministic outputs; neutral checks on timeouts <a href="#ref-5" class="ref-tag">[5]</a></td>
+                            <td class="py-3.5 px-4 font-medium text-[#0A2540]">Golden-set evals, <code class="font-mono-code text-xs bg-slate-100 px-1 rounded">ScriptedModel</code> CI tests, fail-closed gates <a href="#ref-2" class="ref-tag">[2]</a> <a href="#ref-4" class="ref-tag">[4]</a></td>
+                        </tr>
+                        <tr class="hover:bg-slate-50">
+                            <td class="py-3.5 px-4 font-bold text-[#0052CC]">Threat Modeling</td>
+                            <td class="py-3.5 px-4 text-slate-600">CVE scanning and MITRE ATT&amp;CK tactics</td>
+                            <td class="py-3.5 px-4 text-slate-700">Chained ATT&amp;CK + MITRE ATLAS + OWASP ASI01–ASI10 <a href="#ref-6" class="ref-tag">[6]</a> <a href="#ref-7" class="ref-tag">[7]</a></td>
+                            <td class="py-3.5 px-4 font-medium text-[#0A2540]">Model MCP supply chains (AST10), memory &amp; AI-API C2 (<code class="font-mono-code text-xs bg-slate-100 px-1 rounded">AML.T0096</code>) <a href="#ref-6" class="ref-tag">[6]</a> <a href="#ref-7" class="ref-tag">[7]</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="domains" class="scroll-mt-20">
+            <div class="mb-8">
+                <span class="text-xs font-bold uppercase tracking-widest text-[#0052CC]">Section 02 • Lead Discovery Matrix</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0A2540] mt-1">Best Practice Shifts Across Nine Security Domains</h2>
+                <p class="text-slate-600 mt-3 max-w-4xl leading-relaxed">
+                    Effective discovery diagnoses where existing pipelines hit investigative or remediation bottlenecks rather than pitching blanket autonomous replacement. Select a security domain below to inspect the legacy bottleneck, required practice shift, OpenAI implementation pattern, and cited empirical caveats.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+                <div class="card-elevation p-6 lg:col-span-2 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-lg font-bold text-[#0A2540]">2026 Vulnerability &amp; Threat Scale Driving Agentic Triage</h3>
+                        <p class="text-sm text-slate-600 mt-1 mb-4">
+                            Finding flaws has become cheap while safe remediation remains scarce—requiring deduplication and reachability proof before dispatching AI agents <a href="#ref-16" class="ref-tag">[16]</a> <a href="#ref-17" class="ref-tag">[17]</a>.
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 my-auto">
+                        <div class="bg-[#F4F7FA] border-l-4 border-[#0052CC] p-4 rounded-r-lg">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-[#0052CC] uppercase">Codex Security Scale</span>
+                                <a href="#ref-5" class="ref-tag">[5]</a>
+                            </div>
+                            <div class="text-2xl font-extrabold text-[#0A2540] mt-1">30M+ Commits</div>
+                            <p class="text-xs text-slate-600 mt-1">Scanned across 30,000+ codebases post-March 2026 preview; pairs with deterministic SAST <a href="#ref-5" class="ref-tag">[5]</a>.</p>
+                        </div>
+                        <div class="bg-[#F4F7FA] border-l-4 border-[#00B8D9] p-4 rounded-r-lg">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-[#008DA6] uppercase">Project Glasswing</span>
+                                <a href="#ref-16" class="ref-tag">[16]</a>
+                            </div>
+                            <div class="text-2xl font-extrabold text-[#0A2540] mt-1">129,000+ Flaws</div>
+                            <p class="text-xs text-slate-600 mt-1">Verified vulnerabilities (33,000+ Critical/High) surfaced in 4 months, outpacing manual triage <a href="#ref-16" class="ref-tag">[16]</a>.</p>
+                        </div>
+                        <div class="bg-[#F4F7FA] border-l-4 border-[#6554C0] p-4 rounded-r-lg">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-[#6554C0] uppercase">MITRE ATLAS Catalog</span>
+                                <a href="#ref-7" class="ref-tag">[7]</a>
+                            </div>
+                            <div class="text-2xl font-extrabold text-[#0A2540] mt-1">139 / 208</div>
+                            <p class="text-xs text-slate-600 mt-1">Techniques tagged for Agentic AI in v2026.09 (235 total live), including AI-API C2 (<code class="font-mono-code text-[11px]">AML.T0096</code>) <a href="#ref-7" class="ref-tag">[7]</a>.</p>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-4 border-t border-slate-100 pt-3">
+                        <strong>Discovery Rule:</strong> Never dispatch remediation agents on raw scanner feeds. Follow the Daybreak Defense Factory pattern: aggregate, deduplicate, prove reachability, and assign owners first <a href="#ref-17" class="ref-tag">[17]</a>.
+                    </p>
+                </div>
+
+                <div class="card-elevation p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2">
+                            <h3 class="text-lg font-bold text-[#0A2540]">Legacy Control Coverage Gap</h3>
+                            <span class="text-xs text-slate-500"><a href="#ref-6" class="ref-tag">[6]</a> <a href="#ref-8" class="ref-tag">[8]</a></span>
+                        </div>
+                        <p class="text-sm text-slate-600 mt-1 mb-3">
+                            Average NIST SP 800-53 coverage (59.5%) of OWASP Agentic Top 10 (ASI01–ASI10) risks <a href="#ref-6" class="ref-tag">[6]</a> <a href="#ref-8" class="ref-tag">[8]</a>.
+                        </p>
+                    </div>
+                    <div class="chart-container" style="height: 230px;">
+                        <canvas id="nistCoverageChart"></canvas>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-3 border-t border-slate-100 pt-2">
+                        <strong>40.5% Uncovered <a href="#ref-8" class="ref-tag">[8]</a>:</strong> Legacy compliance checklists leave major gaps across agent memory, MCP supply chains, and delegation <a href="#ref-6" class="ref-tag">[6]</a>.
+                    </p>
+                </div>
+            </div>
+
+            <div class="card-elevation p-6">
+                <div class="flex flex-wrap gap-2 mb-6 border-b border-slate-200 pb-4" id="domainTabs">
+                    <button data-domain="appsec" class="domain-btn active px-3.5 py-2 rounded-lg text-xs font-bold bg-[#0052CC] text-white transition">AppSec</button>
+                    <button data-domain="devsecops" class="domain-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">DevSecOps</button>
+                    <button data-domain="vuln" class="domain-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Vuln Management</button>
+                    <button data-domain="soc" class="domain-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">SOC &amp; IR</button>
+                    <button data-domain="detection" class="domain-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Detection Eng</button>
+                    <button data-domain="redteam" class="domain-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Red Team</button>
+                    <button data-domain="cloud" class="domain-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Cloud Security</button>
+                    <button data-domain="iam" class="domain-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Identity (IAM/NHI)</button>
+                    <button data-domain="grc" class="domain-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">GRC Automation</button>
+                </div>
+
+                <div id="domainDetailPanel" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                </div>
+            </div>
+        </section>
+
+        <section id="architecture" class="scroll-mt-20">
+            <div class="mb-8">
+                <span class="text-xs font-bold uppercase tracking-widest text-[#0052CC]">Section 03 • Reference Architecture &amp; Tooling</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0A2540] mt-1">Five-Layer Production Architecture &amp; OpenAI Stack</h2>
+                <p class="text-slate-600 mt-3 max-w-4xl leading-relaxed">
+                    Decouple agentic security systems across five isolated control layers so that hallucination or prompt injection in one layer cannot directly mutate production state <a href="#ref-6" class="ref-tag">[6]</a> <a href="#ref-9" class="ref-tag">[9]</a>. Match the right OpenAI API surface to your prototype's state and execution requirements <a href="#ref-1" class="ref-tag">[1]</a> <a href="#ref-2" class="ref-tag">[2]</a> <a href="#ref-3" class="ref-tag">[3]</a>.
+                </p>
+            </div>
+
+            <div class="card-elevation p-6 mb-8">
+                <h3 class="text-lg font-bold text-[#0A2540] mb-2">Five-Layer Decoupled Security Reference Architecture</h3>
+                <p class="text-sm text-slate-600 mb-6">Data flows top-to-bottom through deterministic sanitization, bounded reasoning, server-side identity enforcement, isolated sandboxes, and argument-bound human approval <a href="#ref-2" class="ref-tag">[2]</a> <a href="#ref-9" class="ref-tag">[9]</a>.</p>
+
+                <div class="space-y-3">
+                    <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between bg-[#F4F7FA] border-l-8 border-[#00B8D9] rounded-r-xl p-4 gap-4">
+                        <div class="md:w-1/4">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-[#008DA6]">Layer 01</span>
+                            <h4 class="font-bold text-[#0A2540] text-base">Ingestion &amp; Normalization</h4>
+                        </div>
+                        <div class="md:w-2/5 text-xs text-slate-700">
+                            Deterministic Python/TS parsers normalize webhooks, SIEM logs, SARIF findings, and Git diffs; apply Purview sensitivity labels and <code class="font-mono-code bg-white px-1 rounded">input_guardrail</code> filters <a href="#ref-2" class="ref-tag">[2]</a>.
+                        </div>
+                        <div class="md:w-1/3 flex flex-wrap gap-1.5 justify-start md:justify-end">
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#00B8D9]/15 text-[#006680]">Mitigates ASI01 Injection <a href="#ref-6" class="ref-tag">[6]</a></span>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#00B8D9]/15 text-[#006680]">Prevents PII Leak</span>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-center text-[#0052CC] font-bold text-sm">▼ &nbsp; Sanitized Context &amp; Locked Execution Plan &nbsp; ▼</div>
+
+                    <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between bg-[#F4F7FA] border-l-8 border-[#0052CC] rounded-r-xl p-4 gap-4">
+                        <div class="md:w-1/4">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-[#0052CC]">Layer 02</span>
+                            <h4 class="font-bold text-[#0A2540] text-base">Orchestration &amp; Memory</h4>
+                        </div>
+                        <div class="md:w-2/5 text-xs text-slate-700">
+                            Agents SDK Runner or managed Agents API compaction (<code class="font-mono-code bg-white px-1 rounded">OpenAIResponsesCompactionSession</code>); enforces turn caps, <code class="font-mono-code bg-white px-1 rounded">failure_error_function</code>, and TTL provenance memory <a href="#ref-2" class="ref-tag">[2]</a> <a href="#ref-3" class="ref-tag">[3]</a>.
+                        </div>
+                        <div class="md:w-1/3 flex flex-wrap gap-1.5 justify-start md:justify-end">
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#0052CC]/15 text-[#0052CC]">Mitigates ASI06 Poisoning <a href="#ref-6" class="ref-tag">[6]</a></span>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#0052CC]/15 text-[#0052CC]">Stops ASI08 Loops <a href="#ref-6" class="ref-tag">[6]</a></span>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-center text-[#0052CC] font-bold text-sm">▼ &nbsp; Strict Structured Tool Calls (Pydantic / Zod) &nbsp; ▼</div>
+
+                    <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between bg-[#F4F7FA] border-l-8 border-[#6554C0] rounded-r-xl p-4 gap-4">
+                        <div class="md:w-1/4">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-[#6554C0]">Layer 03</span>
+                            <h4 class="font-bold text-[#0A2540] text-base">Tool, MCP &amp; Identity Boundary</h4>
+                        </div>
+                        <div class="md:w-2/5 text-xs text-slate-700">
+                            Narrow typed functions &amp; pinned MCP servers (<code class="font-mono-code bg-white px-1 rounded">HostedMCPTool</code>, <code class="font-mono-code bg-white px-1 rounded">MCPServerStreamableHttp</code>); enforces server-side <code class="font-mono-code bg-white px-1 rounded">user ∩ agent</code> scopes via short-lived NHI Client IDs <a href="#ref-2" class="ref-tag">[2]</a> <a href="#ref-20" class="ref-tag">[20]</a>.
+                        </div>
+                        <div class="md:w-1/3 flex flex-wrap gap-1.5 justify-start md:justify-end">
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#6554C0]/15 text-[#403294]">Mitigates ASI02/03 Abuse <a href="#ref-6" class="ref-tag">[6]</a></span>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#6554C0]/15 text-[#403294]">Blocks AST10 Supply Chain <a href="#ref-6" class="ref-tag">[6]</a></span>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-center text-[#0052CC] font-bold text-sm">▼ &nbsp; Isolated Code / Exploit / Patch Execution &nbsp; ▼</div>
+
+                    <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between bg-[#F4F7FA] border-l-8 border-[#FFAB00] rounded-r-xl p-4 gap-4">
+                        <div class="md:w-1/4">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-[#B27700]">Layer 04</span>
+                            <h4 class="font-bold text-[#0A2540] text-base">Isolated Execution Sandbox</h4>
+                        </div>
+                        <div class="md:w-2/5 text-xs text-slate-700">
+                            Ephemeral containers (OpenAI Codex sandboxes, Modal, E2B, Cloudflare, Daytona, Vercel) with zero ambient host credentials, ephemeral disk, and deny-by-default egress <a href="#ref-4" class="ref-tag">[4]</a>.
+                        </div>
+                        <div class="md:w-1/3 flex flex-wrap gap-1.5 justify-start md:justify-end">
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#FFAB00]/20 text-[#805500]">Mitigates ASI05 RCE <a href="#ref-6" class="ref-tag">[6]</a></span>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#FFAB00]/20 text-[#805500]">Contains ASI10 Lateral <a href="#ref-6" class="ref-tag">[6]</a></span>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-center text-[#0052CC] font-bold text-sm">▼ &nbsp; OTel Traces &amp; Argument-Bound Approval Checkpoints &nbsp; ▼</div>
+
+                    <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between bg-[#F4F7FA] border-l-8 border-[#36B37E] rounded-r-xl p-4 gap-4">
+                        <div class="md:w-1/4">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-[#216E4E]">Layer 05</span>
+                            <h4 class="font-bold text-[#0A2540] text-base">Observability, Audit &amp; Human Gate</h4>
+                        </div>
+                        <div class="md:w-2/5 text-xs text-slate-700">
+                            OpenTelemetry <code class="font-mono-code bg-white px-1 rounded">gen_ai.*</code> / <code class="font-mono-code bg-white px-1 rounded">mcp.*</code> traces to Datadog/Langfuse/Tempo; <code class="font-mono-code bg-white px-1 rounded">needs_approval</code> + <code class="font-mono-code bg-white px-1 rounded">RunState</code> pause showing minimal diff &amp; provenance <a href="#ref-2" class="ref-tag">[2]</a> <a href="#ref-10" class="ref-tag">[10]</a>.
+                        </div>
+                        <div class="md:w-1/3 flex flex-wrap gap-1.5 justify-start md:justify-end">
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#36B37E]/20 text-[#1F6E4C]">Mitigates ASI09 Trust <a href="#ref-6" class="ref-tag">[6]</a></span>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#36B37E]/20 text-[#1F6E4C]">Immutable Audit Trail <a href="#ref-10" class="ref-tag">[10]</a></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="card-elevation p-6 lg:col-span-2 overflow-x-auto">
+                    <h3 class="text-lg font-bold text-[#0A2540] mb-4">Selecting the Right OpenAI Surface for Security Prototypes</h3>
+                    <table class="min-w-full text-left text-xs sm:text-sm">
+                        <thead class="bg-slate-100 text-[#0A2540] uppercase text-xs">
+                            <tr>
+                                <th class="py-2.5 px-3">OpenAI Surface</th>
+                                <th class="py-2.5 px-3">Best Security Use Case</th>
+                                <th class="py-2.5 px-3">State &amp; Operational Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200">
+                            <tr>
+                                <td class="py-3 px-3 font-bold text-[#0052CC]">Responses API <a href="#ref-1" class="ref-tag">[1]</a></td>
+                                <td class="py-3 px-3 text-slate-700">Structured log/alert classifiers, single-turn enrichment</td>
+                                <td class="py-3 px-3 text-slate-600">Highest control; use <code class="font-mono-code text-xs bg-slate-100 px-1 rounded">gpt-6.2-astra</code> for structured outputs; explicit reasoning effort on <code class="font-mono-code text-xs bg-slate-100 px-1 rounded">gpt-6-sol</code> <a href="#ref-1" class="ref-tag">[1]</a>.</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-3 font-bold text-[#0052CC]">Agents SDK <a href="#ref-2" class="ref-tag">[2]</a><br><span class="text-[11px] font-normal text-slate-500">0.25.0 Py / 0.22.0 TS</span></td>
+                                <td class="py-3 px-3 text-slate-700">Multi-step SIEM/EDR triage, MCP servers, HITL gates</td>
+                                <td class="py-3 px-3 text-slate-600">Pre-1.0: pin versions; upgrade <code class="font-mono-code text-xs bg-slate-100 px-1 rounded">RunState</code> readers before writers; migrate off Runloop <a href="#ref-2" class="ref-tag">[2]</a>.</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-3 font-bold text-[#0052CC]">Agents API <a href="#ref-3" class="ref-tag">[3]</a><br><span class="text-[11px] font-normal text-slate-500">Beta Sept 2026</span></td>
+                                <td class="py-3 px-3 text-slate-700">Long-running async investigations with low infra overhead</td>
+                                <td class="py-3 px-3 text-slate-600">Managed Codex harness (<code class="font-mono-code text-xs bg-slate-100 px-1 rounded">gpt-6-luna</code> default), auto-saved sessions, Vaults &amp; webhooks <a href="#ref-3" class="ref-tag">[3]</a>.</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-3 font-bold text-[#0052CC]">Codex CLI / Cloud &amp; Security <a href="#ref-4" class="ref-tag">[4]</a></td>
+                                <td class="py-3 px-3 text-slate-700">Repo-scale reviews, <code class="font-mono-code text-xs bg-slate-100 px-1 rounded">AGENTS.md</code> PRs, pre-commit checks</td>
+                                <td class="py-3 px-3 text-slate-600">Internet-disabled containers; use <code class="font-mono-code text-xs bg-slate-100 px-1 rounded">--working-tree</code> fail-closed exit codes in CI <a href="#ref-4" class="ref-tag">[4]</a>.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="card-elevation p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2">
+                            <h3 class="text-lg font-bold text-[#0A2540]">Model Cost-Tiering Strategy</h3>
+                            <a href="#ref-1" class="ref-tag">[1]</a>
+                        </div>
+                        <p class="text-sm text-slate-600 mt-1 mb-3">
+                            Benchmark accuracy on frontier models first, then down-tier verified steps (Nov 2026 pricing per 1M tokens) <a href="#ref-1" class="ref-tag">[1]</a>.
+                        </p>
+                    </div>
+                    <div class="chart-container" style="height: 230px;">
+                        <canvas id="modelCostChart"></canvas>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-3 border-t border-slate-100 pt-2">
+                        <strong>10x Input / 8.3x Output Savings:</strong> Down-tiering from <code class="font-mono-code">gpt-6.1-sol</code> ($2.00/$10.00) to <code class="font-mono-code">gpt-5.6-luna</code> ($0.20/$1.20) after golden-set validation preserves accuracy at fraction of spend <a href="#ref-1" class="ref-tag">[1]</a>.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="patterns" class="scroll-mt-20">
+            <div class="mb-8">
+                <span class="text-xs font-bold uppercase tracking-widest text-[#0052CC]">Section 04 • Production Discipline &amp; Myth-Busting</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0A2540] mt-1">Best Practices, Anti-Patterns &amp; Key Myths</h2>
+                <p class="text-slate-600 mt-3 max-w-4xl leading-relaxed">
+                    Use this field reference during lead discovery, customer workshops, and pilot architecture reviews to dismantle executive misconceptions, avoid fragile anti-patterns, and lock in production-grade controls <a href="#ref-4" class="ref-tag">[4]</a> <a href="#ref-6" class="ref-tag">[6]</a>.
+                </p>
+            </div>
+
+            <div class="card-elevation p-6 mb-8 border-t-4 border-[#6554C0]">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5 pb-3 border-b border-slate-100">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-[#6554C0]">Discovery Reality Check</span>
+                        <h3 class="text-lg font-bold text-[#0A2540]">Seven Key Myths vs. Empirical Reality in Agentic Security</h3>
+                    </div>
+                    <span class="text-xs font-semibold px-3 py-1 rounded-full bg-[#6554C0]/10 text-[#403294] self-start sm:self-center">Calibrating Stakeholder Expectations</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="bg-[#F4F7FA] rounded-xl p-4 border border-slate-200 flex flex-col justify-between">
+                        <div>
+                            <div class="inline-flex items-center space-x-1.5 text-[11px] font-bold uppercase tracking-wider text-[#FF5630] mb-1.5">
+                                <span>Myth #1</span>
+                                <span>•</span>
+                                <span>Prompt Security</span>
+                            </div>
+                            <p class="text-sm font-bold text-[#0A2540] mb-2">"A hardened system prompt and safety-tuned model prevent prompt injection and tool abuse."</p>
+                        </div>
+                        <div class="bg-white p-3 rounded-lg border-l-4 border-[#36B37E] mt-2">
+                            <div class="text-[11px] font-bold uppercase text-[#216E4E] mb-0.5">Empirical Reality <a href="#ref-6" class="ref-tag">[6]</a> <a href="#ref-20" class="ref-tag">[20]</a></div>
+                            <p class="text-xs text-slate-700 leading-relaxed"><strong>0 of 10 OWASP ASI risks</strong> are solved inside the model <a href="#ref-6" class="ref-tag">[6]</a>. Security must live outside the LLM in typed schemas, server-side <code class="font-mono-code text-[11px]">user ∩ agent</code> scopes <a href="#ref-20" class="ref-tag">[20]</a>, sandboxes, and HITL gates.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#F4F7FA] rounded-xl p-4 border border-slate-200 flex flex-col justify-between">
+                        <div>
+                            <div class="inline-flex items-center space-x-1.5 text-[11px] font-bold uppercase tracking-wider text-[#FF5630] mb-1.5">
+                                <span>Myth #2</span>
+                                <span>•</span>
+                                <span>Autonomous SOC</span>
+                            </div>
+                            <p class="text-sm font-bold text-[#0A2540] mb-2">"Autonomous Tier-1 AI SOC agents replace L1 analysts and resolve alerts 90% faster out of the box."</p>
+                        </div>
+                        <div class="bg-white p-3 rounded-lg border-l-4 border-[#36B37E] mt-2">
+                            <div class="text-[11px] font-bold uppercase text-[#216E4E] mb-0.5">Empirical Reality <a href="#ref-12" class="ref-tag">[12]</a> <a href="#ref-18" class="ref-tag">[18]</a></div>
+                            <p class="text-xs text-slate-700 leading-relaxed">Unaided AI gets <strong>~30% of consequential verdicts right</strong> <a href="#ref-18" class="ref-tag">[18]</a>, and AI/ML ranked last in the 2025 SANS SOC survey due to untuned rollouts <a href="#ref-12" class="ref-tag">[12]</a>. Realistic MTTR drops are <strong>25–40%</strong> via "AI SOC + Human Ally" <a href="#ref-18" class="ref-tag">[18]</a>.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#F4F7FA] rounded-xl p-4 border border-slate-200 flex flex-col justify-between">
+                        <div>
+                            <div class="inline-flex items-center space-x-1.5 text-[11px] font-bold uppercase tracking-wider text-[#FF5630] mb-1.5">
+                                <span>Myth #3</span>
+                                <span>•</span>
+                                <span>PR Bot Merge Gates</span>
+                            </div>
+                            <p class="text-sm font-bold text-[#0A2540] mb-2">"Enabling an AI PR review bot automatically blocks vulnerable code from merging into main."</p>
+                        </div>
+                        <div class="bg-white p-3 rounded-lg border-l-4 border-[#36B37E] mt-2">
+                            <div class="text-[11px] font-bold uppercase text-[#216E4E] mb-0.5">Empirical Reality <a href="#ref-4" class="ref-tag">[4]</a> <a href="#ref-5" class="ref-tag">[5]</a></div>
+                            <p class="text-xs text-slate-700 leading-relaxed">Most PR bots post advisory comments and resolve to <code class="font-mono-code text-[11px]">neutral</code> on timeouts/errors <a href="#ref-5" class="ref-tag">[5]</a>. Use <code class="font-mono-code text-[11px]">codex-security --working-tree</code> with explicit non-zero exit codes in branch protection <a href="#ref-4" class="ref-tag">[4]</a>.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#F4F7FA] rounded-xl p-4 border border-slate-200 flex flex-col justify-between">
+                        <div>
+                            <div class="inline-flex items-center space-x-1.5 text-[11px] font-bold uppercase tracking-wider text-[#FF5630] mb-1.5">
+                                <span>Myth #4</span>
+                                <span>•</span>
+                                <span>Auto-Fix Everything</span>
+                            </div>
+                            <p class="text-sm font-bold text-[#0A2540] mb-2">"Pointing a remediation agent at raw SAST/SCA scanner exports clears the vulnerability backlog."</p>
+                        </div>
+                        <div class="bg-white p-3 rounded-lg border-l-4 border-[#36B37E] mt-2">
+                            <div class="text-[11px] font-bold uppercase text-[#216E4E] mb-0.5">Empirical Reality <a href="#ref-17" class="ref-tag">[17]</a></div>
+                            <p class="text-xs text-slate-700 leading-relaxed">Raw scanner feeds flood engineering with duplicates and unreachable code. Deduplicate, prove reachability across 5 code verdicts, and assign owners first (Daybreak Defense Factory pattern) <a href="#ref-17" class="ref-tag">[17]</a>.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#F4F7FA] rounded-xl p-4 border border-slate-200 flex flex-col justify-between">
+                        <div>
+                            <div class="inline-flex items-center space-x-1.5 text-[11px] font-bold uppercase tracking-wider text-[#FF5630] mb-1.5">
+                                <span>Myth #5</span>
+                                <span>•</span>
+                                <span>Multi-Agent Swarms</span>
+                            </div>
+                            <p class="text-sm font-bold text-[#0A2540] mb-2">"Splitting every workflow into specialized multi-agent swarms improves accuracy and reliability."</p>
+                        </div>
+                        <div class="bg-white p-3 rounded-lg border-l-4 border-[#36B37E] mt-2">
+                            <div class="text-[11px] font-bold uppercase text-[#216E4E] mb-0.5">Empirical Reality <a href="#ref-4" class="ref-tag">[4]</a> <a href="#ref-6" class="ref-tag">[6]</a></div>
+                            <p class="text-xs text-slate-700 leading-relaxed">Premature multi-agent graphs multiply latency, token burn, and ASI08/ASI10 failure cascades <a href="#ref-6" class="ref-tag">[6]</a>. Maximize a <strong>single agent with deterministic code nodes</strong> before adding handoffs <a href="#ref-4" class="ref-tag">[4]</a>.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#F4F7FA] rounded-xl p-4 border border-slate-200 flex flex-col justify-between">
+                        <div>
+                            <div class="inline-flex items-center space-x-1.5 text-[11px] font-bold uppercase tracking-wider text-[#FF5630] mb-1.5">
+                                <span>Myth #6</span>
+                                <span>•</span>
+                                <span>Legacy Compliance</span>
+                            </div>
+                            <p class="text-sm font-bold text-[#0A2540] mb-2">"Existing NIST SP 800-53 and SOC 2 controls already cover agentic AI deployments."</p>
+                        </div>
+                        <div class="bg-white p-3 rounded-lg border-l-4 border-[#36B37E] mt-2">
+                            <div class="text-[11px] font-bold uppercase text-[#216E4E] mb-0.5">Empirical Reality <a href="#ref-6" class="ref-tag">[6]</a> <a href="#ref-8" class="ref-tag">[8]</a></div>
+                            <p class="text-xs text-slate-700 leading-relaxed">NIST SP 800-53 covers only 59.5% and leaves <strong>40.5% of OWASP ASI01–ASI10 risks uncovered</strong> <a href="#ref-8" class="ref-tag">[8]</a>—missing memory poisoning, MCP supply-chain rug pulls (AST10) <a href="#ref-6" class="ref-tag">[6]</a>, and dynamic NHI delegation.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#F4F7FA] rounded-xl p-4 border border-slate-200 flex flex-col justify-between md:col-span-2 lg:col-span-3">
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-center">
+                            <div>
+                                <div class="inline-flex items-center space-x-1.5 text-[11px] font-bold uppercase tracking-wider text-[#FF5630] mb-1">
+                                    <span>Myth #7</span>
+                                    <span>•</span>
+                                    <span>Human-in-the-Loop Rubber Stamping (ASI09)</span>
+                                </div>
+                                <p class="text-sm font-bold text-[#0A2540]">"Adding a 'Click Approve' button with an AI summary guarantees meaningful human oversight."</p>
+                            </div>
+                            <div class="bg-white p-3 rounded-lg border-l-4 border-[#36B37E]">
+                                <div class="text-[11px] font-bold uppercase text-[#216E4E] mb-0.5">Empirical Reality <a href="#ref-6" class="ref-tag">[6]</a> <a href="#ref-19" class="ref-tag">[19]</a></div>
+                                <p class="text-xs text-slate-700 leading-relaxed">Fluent AI explanations exploit human trust (ASI09) and induce approval fatigue <a href="#ref-6" class="ref-tag">[6]</a> <a href="#ref-19" class="ref-tag">[19]</a>. Approval UIs must display <strong>minimal diffs, exact serialized tool arguments, and source provenance</strong>—never persuasive prose.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                <div class="card-elevation p-6 border-t-4 border-[#36B37E]">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-[#36B37E]/20 text-[#1F6E4C] font-bold text-sm">✓</span>
+                        <h3 class="text-lg font-bold text-[#0A2540]">Engineering Best Practices (Safe Patterns)</h3>
+                    </div>
+                    <ul class="space-y-3.5 text-sm text-slate-700">
+                        <li class="flex items-start space-x-2.5">
+                            <span class="text-[#36B37E] font-bold mt-0.5">●</span>
+                            <div><strong>Deterministic Code + Narrow Typed Tools:</strong> Keep log queries and state mutations in code nodes; expose enumerated Pydantic/Zod schemas with idempotency keys and per-run quotas <a href="#ref-1" class="ref-tag">[1]</a> <a href="#ref-4" class="ref-tag">[4]</a>.</div>
+                        </li>
+                        <li class="flex items-start space-x-2.5">
+                            <span class="text-[#36B37E] font-bold mt-0.5">●</span>
+                            <div><strong>Dual-Seam Structured Outputs:</strong> Enforce strict schemas on both tool calls and final <code class="font-mono-code text-xs bg-slate-100 px-1 rounded">json_schema</code> verdicts to catch refusals programmatically <a href="#ref-1" class="ref-tag">[1]</a>.</div>
+                        </li>
+                        <li class="flex items-start space-x-2.5">
+                            <span class="text-[#36B37E] font-bold mt-0.5">●</span>
+                            <div><strong>Per-Agent Managed NHI &amp; Scope Intersection:</strong> Issue dedicated Client IDs and enforce <code class="font-mono-code text-xs bg-slate-100 px-1 rounded">user ∩ agent</code> permission intersection server-side on every tool call <a href="#ref-20" class="ref-tag">[20]</a>.</div>
+                        </li>
+                        <li class="flex items-start space-x-2.5">
+                            <span class="text-[#36B37E] font-bold mt-0.5">●</span>
+                            <div><strong>Fail-Closed CI &amp; <code class="font-mono-code text-xs bg-slate-100 px-1 rounded">ScriptedModel</code> Regression Tests:</strong> Enforce non-zero exit codes (<code class="font-mono-code text-xs bg-slate-100 px-1 rounded">--working-tree</code>), pin MCP server hashes, and run deterministic CI regression tests on SDK upgrades <a href="#ref-2" class="ref-tag">[2]</a> <a href="#ref-4" class="ref-tag">[4]</a>.</div>
+                        </li>
+                        <li class="flex items-start space-x-2.5">
+                            <span class="text-[#36B37E] font-bold mt-0.5">●</span>
+                            <div><strong>Provenance-Tagged Memory &amp; Ephemeral Sandboxes:</strong> Isolate untrusted data from shared memory with TTLs; execute code/exploits in internet-disabled containers with zero ambient host credentials <a href="#ref-4" class="ref-tag">[4]</a> <a href="#ref-6" class="ref-tag">[6]</a>.</div>
+                        </li>
+                        <li class="flex items-start space-x-2.5">
+                            <span class="text-[#36B37E] font-bold mt-0.5">●</span>
+                            <div><strong>Argument-Bound Approval Gates:</strong> Pause <code class="font-mono-code text-xs bg-slate-100 px-1 rounded">RunState</code> with <code class="font-mono-code text-xs bg-slate-100 px-1 rounded">needs_approval=True</code> bound to exact serialized arguments, paired with OTel <code class="font-mono-code text-xs bg-slate-100 px-1 rounded">gen_ai.*</code>/<code class="font-mono-code text-xs bg-slate-100 px-1 rounded">mcp.*</code> traces <a href="#ref-2" class="ref-tag">[2]</a> <a href="#ref-10" class="ref-tag">[10]</a>.</div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="card-elevation p-6 border-t-4 border-[#FF5630]">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-[#FF5630]/20 text-[#BF2600] font-bold text-sm">✕</span>
+                        <h3 class="text-lg font-bold text-[#0A2540]">Common Failure Anti-Patterns (Avoid This)</h3>
+                    </div>
+                    <ul class="space-y-3.5 text-sm text-slate-700">
+                        <li class="flex items-start space-x-2.5">
+                            <span class="text-[#FF5630] font-bold mt-0.5">●</span>
+                            <div><strong>Agents Where Rules Suffice / Premature Swarms:</strong> Adding LLM latency to deterministic tasks or splitting into multi-agent graphs before single-agent limits are exhausted <a href="#ref-4" class="ref-tag">[4]</a>.</div>
+                        </li>
+                        <li class="flex items-start space-x-2.5">
+                            <span class="text-[#FF5630] font-bold mt-0.5">●</span>
+                            <div><strong>System-Prompt Security &amp; Out-of-Box AI:</strong> Relying on prompt instructions to stop injection or deploying SOC AI without baseline tuning (42% failure driver in enterprise pilots) <a href="#ref-11" class="ref-tag">[11]</a> <a href="#ref-12" class="ref-tag">[12]</a>.</div>
+                        </li>
+                        <li class="flex items-start space-x-2.5">
+                            <span class="text-[#FF5630] font-bold mt-0.5">●</span>
+                            <div><strong>Neutral PR Comments &amp; Architectless Coding:</strong> Assuming AI PR bots block merges when timeouts resolve to <code class="font-mono-code text-xs bg-slate-100 px-1 rounded">neutral</code> <a href="#ref-5" class="ref-tag">[5]</a>, or letting Codex architect repos lacking test suites <a href="#ref-4" class="ref-tag">[4]</a>.</div>
+                        </li>
+                        <li class="flex items-start space-x-2.5">
+                            <span class="text-[#FF5630] font-bold mt-0.5">●</span>
+                            <div><strong>Raw Scanner Dispatch &amp; Over-Scoped RAG:</strong> Triggering fix agents on un-deduplicated findings <a href="#ref-17" class="ref-tag">[17]</a> or indexing over-permissioned cloud drives into shared memory <a href="#ref-14" class="ref-tag">[14]</a>.</div>
+                        </li>
+                        <li class="flex items-start space-x-2.5">
+                            <span class="text-[#FF5630] font-bold mt-0.5">●</span>
+                            <div><strong>Coarse Admin Tools &amp; Shared Credentials:</strong> Granting raw shell/SQL tools, sharing static human tokens <a href="#ref-20" class="ref-tag">[20]</a>, or installing unpinned third-party MCP servers (AST10) <a href="#ref-6" class="ref-tag">[6]</a> <a href="#ref-19" class="ref-tag">[19]</a>.</div>
+                        </li>
+                        <li class="flex items-start space-x-2.5">
+                            <span class="text-[#FF5630] font-bold mt-0.5">●</span>
+                            <div><strong>Persuasive Prose at Approval Gates:</strong> Showing LLM-generated narratives instead of minimal diffs and evidence hashes, triggering Human-Agent Trust Exploitation (ASI09) <a href="#ref-6" class="ref-tag">[6]</a> <a href="#ref-19" class="ref-tag">[19]</a>.</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card-elevation p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+                    <h3 class="text-lg font-bold text-[#0A2540]">Pilot Scoping Radar: Seven Mandatory Kickoff Parameters</h3>
+                    <span class="text-xs text-slate-500">Rubric Sources: <a href="#ref-4" class="ref-tag">[4]</a> <a href="#ref-6" class="ref-tag">[6]</a> <a href="#ref-10" class="ref-tag">[10]</a> <a href="#ref-11" class="ref-tag">[11]</a></span>
+                </div>
+                <p class="text-sm text-slate-600 mb-4">
+                    Security pilots collapse when scope expands from bounded triage into unmonitored writes <a href="#ref-11" class="ref-tag">[11]</a>. Lock all 7 dimensions before writing integration code—comparing a mature "Walk" pilot baseline (90–100 rubric score) against an under-scoped PoC (25–50 rubric score) synthesized from OpenAI, OWASP ASI, and OTel readiness criteria <a href="#ref-4" class="ref-tag">[4]</a> <a href="#ref-6" class="ref-tag">[6]</a> <a href="#ref-10" class="ref-tag">[10]</a>.
+                </p>
+                <div class="plotly-container" id="pilotRadarPlot"></div>
+            </div>
+        </section>
+
+        <section id="reg-gaps" class="scroll-mt-20">
+            <div class="mb-8">
+                <span class="text-xs font-bold uppercase tracking-widest text-[#FF5630]">Section 05 • Governance Blind Spots &amp; Execution Friction</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0A2540] mt-1">Regulatory &amp; Compliance Gaps and Why Organizations Fail to Enforce Best Practices</h2>
+                <p class="text-slate-600 mt-3 max-w-4xl leading-relaxed">
+                    Even when security architects know the right technical controls, existing compliance regimes were written for deterministic software and organizational friction derails enforcement. Understanding both regulatory blind spots and real-world adoption blockers is critical during discovery <a href="#ref-8" class="ref-tag">[8]</a> <a href="#ref-11" class="ref-tag">[11]</a> <a href="#ref-14" class="ref-tag">[14]</a>.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-8">
+                <div class="card-elevation p-6 lg:col-span-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2">
+                            <h3 class="text-lg font-bold text-[#0A2540]">The Compliance &amp; Enforcement Deficit</h3>
+                            <span class="text-xs text-slate-500"><a href="#ref-8" class="ref-tag">[8]</a> <a href="#ref-11" class="ref-tag">[11]</a> <a href="#ref-14" class="ref-tag">[14]</a> <a href="#ref-15" class="ref-tag">[15]</a></span>
+                        </div>
+                        <p class="text-sm text-slate-600 mt-1 mb-4">
+                            Quantifying the gap between active governance/control coverage and unmonitored agentic exposure across four empirical benchmarks.
+                        </p>
+                    </div>
+                    <div class="chart-container" style="height: 310px;">
+                        <canvas id="regEnforcementChart"></canvas>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-4 border-t border-slate-100 pt-3">
+                        <strong>Structural Reality:</strong> Legacy compliance leaves <strong>40.5%</strong> of agentic risks unaddressed <a href="#ref-8" class="ref-tag">[8]</a>, while <strong>79%</strong> of organizations lack mature AI governance <a href="#ref-11" class="ref-tag">[11]</a> and <strong>75%</strong> lack full internal AI visibility <a href="#ref-14" class="ref-tag">[14]</a>.
+                    </p>
+                </div>
+
+                <div class="card-elevation p-6 lg:col-span-7 overflow-x-auto">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-bold text-[#0A2540]">Five Major Regulatory &amp; Compliance Framework Gaps</h3>
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#FF5630]/10 text-[#BF2600]">Audit Blind Spots</span>
+                    </div>
+                    <table class="min-w-full text-left text-xs sm:text-sm">
+                        <thead class="bg-[#0A2540] text-white text-xs uppercase">
+                            <tr>
+                                <th class="py-2.5 px-3 rounded-tl-lg">Framework / Standard</th>
+                                <th class="py-2.5 px-3">Core Blind Spot for Agentic AI</th>
+                                <th class="py-2.5 px-3 rounded-tr-lg">Compensating Control Required</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200">
+                            <tr class="hover:bg-slate-50">
+                                <td class="py-3 px-3 font-bold text-[#0052CC]">NIST SP 800-53 &amp; ISO 27001 <a href="#ref-8" class="ref-tag">[8]</a></td>
+                                <td class="py-3 px-3 text-slate-700"><strong>40.5% uncovered gap</strong> against OWASP ASI01–ASI10 <a href="#ref-8" class="ref-tag">[8]</a>; assumes static data flows, missing dynamic tool choice (ASI02) &amp; memory poisoning (ASI06) <a href="#ref-6" class="ref-tag">[6]</a>.</td>
+                                <td class="py-3 px-3 text-slate-600">Layer NIST AI 600-1 + OWASP ASI01–ASI10 &amp; MITRE ATLAS (<code class="font-mono-code text-[11px]">v2026.09</code>) controls <a href="#ref-6" class="ref-tag">[6]</a> <a href="#ref-7" class="ref-tag">[7]</a> <a href="#ref-8" class="ref-tag">[8]</a>.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="py-3 px-3 font-bold text-[#0052CC]">EU AI Act &amp; DORA <a href="#ref-10" class="ref-tag">[10]</a> <a href="#ref-11" class="ref-tag">[11]</a></td>
+                                <td class="py-3 px-3 text-slate-700">Mandates human oversight, traceability &amp; ICT resilience, yet <strong>79% lack mature governance</strong> <a href="#ref-11" class="ref-tag">[11]</a> and lack step-level reasoning/tool logs.</td>
+                                <td class="py-3 px-3 text-slate-600">Emit immutable OTel <code class="font-mono-code text-[11px]">gen_ai.*</code>/<code class="font-mono-code text-[11px]">mcp.*</code> traces <a href="#ref-10" class="ref-tag">[10]</a> + <code class="font-mono-code text-[11px]">RunState</code> HITL checkpoints <a href="#ref-2" class="ref-tag">[2]</a>.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="py-3 px-3 font-bold text-[#0052CC]">SOC 2 &amp; PCI-DSS IAM <a href="#ref-6" class="ref-tag">[6]</a> <a href="#ref-20" class="ref-tag">[20]</a></td>
+                                <td class="py-3 px-3 text-slate-700">Audits human RBAC and static service accounts, missing autonomous multi-hop delegation chains (ASI03) and inherited token abuse <a href="#ref-6" class="ref-tag">[6]</a> <a href="#ref-20" class="ref-tag">[20]</a>.</td>
+                                <td class="py-3 px-3 text-slate-600">Issue per-agent NHI Client IDs &amp; enforce <code class="font-mono-code text-[11px]">user ∩ agent</code> scope intersection server-side <a href="#ref-20" class="ref-tag">[20]</a>.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="py-3 px-3 font-bold text-[#0052CC]">Point-in-Time Audits vs. CCM <a href="#ref-15" class="ref-tag">[15]</a></td>
+                                <td class="py-3 px-3 text-slate-700">Quarterly screenshot reviews fail at machine speed; <strong>72% have not implemented CCM</strong> despite 94% valuing it <a href="#ref-15" class="ref-tag">[15]</a>.</td>
+                                <td class="py-3 px-3 text-slate-600">Deploy runtime Evidence-as-Code with structured outputs &amp; named human sign-off <a href="#ref-1" class="ref-tag">[1]</a> <a href="#ref-15" class="ref-tag">[15]</a>.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="py-3 px-3 font-bold text-[#0052CC]">Third-Party Risk (TPRM) <a href="#ref-6" class="ref-tag">[6]</a> <a href="#ref-19" class="ref-tag">[19]</a></td>
+                                <td class="py-3 px-3 text-slate-700">Annual SaaS vendor questionnaires miss dynamic MCP server "rug pulls," unpinned tool schemas, and indirect prompt injection (AST10) <a href="#ref-6" class="ref-tag">[6]</a> <a href="#ref-19" class="ref-tag">[19]</a>.</td>
+                                <td class="py-3 px-3 text-slate-600">Pin MCP server hashes/versions, restrict egress, and run <code class="font-mono-code text-[11px]">OWASP_ASI_2026</code> red-team gates <a href="#ref-4" class="ref-tag">[4]</a> <a href="#ref-10" class="ref-tag">[10]</a>.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card-elevation p-6 border-t-4 border-[#FFAB00]">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5 pb-3 border-b border-slate-100">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-[#B27700]">Organizational Failure Analysis</span>
+                        <h3 class="text-lg font-bold text-[#0A2540]">Six Root Causes Why Organizations Fail to Enforce Best Practices</h3>
+                    </div>
+                    <span class="text-xs font-semibold px-3 py-1 rounded-full bg-[#FFAB00]/20 text-[#805500] self-start sm:self-center">Discovery Diagnostic Checklist</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <div class="bg-[#F4F7FA] rounded-xl p-4 border border-slate-200">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="text-xs font-bold uppercase text-[#FF5630]">01 • Shadow AI Sprawl</span>
+                            <a href="#ref-14" class="ref-tag">[14]</a>
+                        </div>
+                        <h4 class="font-bold text-sm text-[#0A2540] mb-1.5">75% Internal Visibility Blind Spot <a href="#ref-14" class="ref-tag">[14]</a></h4>
+                        <p class="text-xs text-slate-700 leading-relaxed">
+                            Only <strong>25% of enterprises</strong> have full visibility into internal AI usage <a href="#ref-14" class="ref-tag">[14]</a>. Developers wire local coding agents, unapproved MCP tools, and personal API keys into repositories faster than AppSec or IAM can inventory them.
+                        </p>
+                    </div>
+
+                    <div class="bg-[#F4F7FA] rounded-xl p-4 border border-slate-200">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="text-xs font-bold uppercase text-[#FF5630]">02 • Dormant ACL Debt</span>
+                            <a href="#ref-14" class="ref-tag">[14]</a>
+                        </div>
+                        <h4 class="font-bold text-sm text-[#0A2540] mb-1.5">57% Cloud &amp; SaaS Oversharing <a href="#ref-14" class="ref-tag">[14]</a></h4>
+                        <p class="text-xs text-slate-700 leading-relaxed">
+                            <strong>57% of enterprises</strong> cite excessive cloud/SaaS permissions <a href="#ref-14" class="ref-tag">[14]</a>. Teams connect RAG and triage agents to unlabelled drives without sensitivity tagging, converting passive permission debt into instant data exposure <a href="#ref-9" class="ref-tag">[9]</a>.
+                        </p>
+                    </div>
+
+                    <div class="bg-[#F4F7FA] rounded-xl p-4 border border-slate-200">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="text-xs font-bold uppercase text-[#FF5630]">03 • Skipping Crawl–Walk</span>
+                            <a href="#ref-11" class="ref-tag">[11]</a> <a href="#ref-12" class="ref-tag">[12]</a>
+                        </div>
+                        <h4 class="font-bold text-sm text-[#0A2540] mb-1.5">42% Pilot Data &amp; Tuning Failures <a href="#ref-11" class="ref-tag">[11]</a></h4>
+                        <p class="text-xs text-slate-700 leading-relaxed">
+                            Pressured for quick wins, teams deploy AI out-of-the-box without baselines—driving <strong>42% of pilot failures</strong> <a href="#ref-11" class="ref-tag">[11]</a> and pushing AI/ML to last place in the 2025 SANS SOC survey <a href="#ref-12" class="ref-tag">[12]</a>.
+                        </p>
+                    </div>
+
+                    <div class="bg-[#F4F7FA] rounded-xl p-4 border border-slate-200">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="text-xs font-bold uppercase text-[#FF5630]">04 • Misaligned Metrics</span>
+                            <a href="#ref-4" class="ref-tag">[4]</a> <a href="#ref-5" class="ref-tag">[5]</a>
+                        </div>
+                        <h4 class="font-bold text-sm text-[#0A2540] mb-1.5">Advisory Bots &amp; Finding Volume</h4>
+                        <p class="text-xs text-slate-700 leading-relaxed">
+                            Teams reward "findings surfaced" instead of "fixes merged" and rely on PR review bots that resolve to <code class="font-mono-code text-[11px]">neutral</code> on timeouts <a href="#ref-5" class="ref-tag">[5]</a> rather than fail-closed CI gates (<code class="font-mono-code text-[11px]">--working-tree</code>) <a href="#ref-4" class="ref-tag">[4]</a>.
+                        </p>
+                    </div>
+
+                    <div class="bg-[#F4F7FA] rounded-xl p-4 border border-slate-200">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="text-xs font-bold uppercase text-[#FF5630]">05 • Approval Fatigue (ASI09)</span>
+                            <a href="#ref-6" class="ref-tag">[6]</a> <a href="#ref-19" class="ref-tag">[19]</a>
+                        </div>
+                        <h4 class="font-bold text-sm text-[#0A2540] mb-1.5">Rubber-Stamping Persuasive Prose</h4>
+                        <p class="text-xs text-slate-700 leading-relaxed">
+                            Under <strong>300–400 weekly alerts</strong> (~90% benign) <a href="#ref-12" class="ref-tag">[12]</a>, overwhelmed operators rubber-stamp fluent AI narratives instead of verifying minimal diffs and provenance hashes (OWASP ASI09) <a href="#ref-6" class="ref-tag">[6]</a> <a href="#ref-19" class="ref-tag">[19]</a>.
+                        </p>
+                    </div>
+
+                    <div class="bg-[#F4F7FA] rounded-xl p-4 border border-slate-200">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="text-xs font-bold uppercase text-[#FF5630]">06 • Governance Gridlock</span>
+                            <a href="#ref-11" class="ref-tag">[11]</a> <a href="#ref-14" class="ref-tag">[14]</a>
+                        </div>
+                        <h4 class="font-bold text-sm text-[#0A2540] mb-1.5">~65% Security Barrier vs. &gt;40% Cancellations</h4>
+                        <p class="text-xs text-slate-700 leading-relaxed">
+                            <strong>~65% of executives</strong> halt scaling over unquantified risk <a href="#ref-14" class="ref-tag">[14]</a> while <strong>&gt;40% of projects</strong> face cancellation <a href="#ref-11" class="ref-tag">[11]</a> because engineers pitch prompt rules instead of NHI limits, sandboxes, and <code class="font-mono-code text-[11px]">RunState</code> gates <a href="#ref-2" class="ref-tag">[2]</a> <a href="#ref-20" class="ref-tag">[20]</a>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="ciso" class="scroll-mt-20">
+            <div class="mb-8">
+                <span class="text-xs font-bold uppercase tracking-widest text-[#0052CC]">Section 06 • Executive &amp; Engineering Alignment</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0A2540] mt-1">Translating CISO Outcomes into Crawl–Walk–Run Milestones</h2>
+                <p class="text-slate-600 mt-3 max-w-4xl leading-relaxed">
+                    Nearly two-thirds (~65%) of executives cite security and risk concerns as the primary barrier to scaling autonomous AI <a href="#ref-14" class="ref-tag">[14]</a>. Bridge the boardroom-to-keyboard divide by tying CISO risk priorities directly to auditable engineering controls and evidence-gated rollout phases <a href="#ref-8" class="ref-tag">[8]</a> <a href="#ref-9" class="ref-tag">[9]</a>.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="card-elevation p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-[#0052CC]/10 text-[#0052CC]">CISO Priority 01</span>
+                            <span class="text-xs font-mono-code text-slate-500">OWASP ASI02 / ASI03 / ASI05 <a href="#ref-6" class="ref-tag">[6]</a></span>
+                        </div>
+                        <h3 class="text-lg font-bold text-[#0A2540]">Blast-Radius Containment &amp; Accountability</h3>
+                        <p class="text-sm text-slate-600 mt-2">
+                            <strong>Practitioner Control:</strong> Dedicated NHI Client IDs, server-side <code class="font-mono-code text-xs bg-slate-100 px-1 rounded">user ∩ agent</code> scope checks <a href="#ref-20" class="ref-tag">[20]</a>, internet-disabled sandboxes <a href="#ref-4" class="ref-tag">[4]</a>, and argument-bound <code class="font-mono-code text-xs bg-slate-100 px-1 rounded">needs_approval</code> gates <a href="#ref-2" class="ref-tag">[2]</a>.
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 mt-5 pt-4 border-t border-slate-100 text-xs">
+                        <div class="bg-slate-50 p-2.5 rounded-lg">
+                            <div class="font-bold text-[#00B8D9]">1. CRAWL</div>
+                            <p class="text-slate-600 mt-1">Read-only advisory agents with full interaction logging.</p>
+                        </div>
+                        <div class="bg-slate-50 p-2.5 rounded-lg">
+                            <div class="font-bold text-[#0052CC]">2. WALK</div>
+                            <p class="text-slate-600 mt-1">Gate all writes via <code class="font-mono-code text-[10px]">RunState</code> HITL diff review <a href="#ref-2" class="ref-tag">[2]</a>.</p>
+                        </div>
+                        <div class="bg-slate-50 p-2.5 rounded-lg">
+                            <div class="font-bold text-[#36B37E]">3. RUN</div>
+                            <p class="text-slate-600 mt-1">Automated circuit breakers &amp; single-action NHI kill switches <a href="#ref-20" class="ref-tag">[20]</a>.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-elevation p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-[#6554C0]/10 text-[#6554C0]">CISO Priority 02</span>
+                            <span class="text-xs font-mono-code text-slate-500">EU AI Act / DORA / NIST 800-53 <a href="#ref-8" class="ref-tag">[8]</a></span>
+                        </div>
+                        <h3 class="text-lg font-bold text-[#0A2540]">Regulatory Readiness &amp; Continuous Auditability</h3>
+                        <p class="text-sm text-slate-600 mt-2">
+                            <strong>Practitioner Control:</strong> Immutable OpenTelemetry <code class="font-mono-code text-xs bg-slate-100 px-1 rounded">gen_ai.*</code> / <code class="font-mono-code text-xs bg-slate-100 px-1 rounded">mcp.*</code> traces <a href="#ref-10" class="ref-tag">[10]</a>, Evidence-as-Code pipelines <a href="#ref-15" class="ref-tag">[15]</a>, and grounded multi-framework crosswalks.
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 mt-5 pt-4 border-t border-slate-100 text-xs">
+                        <div class="bg-slate-50 p-2.5 rounded-lg">
+                            <div class="font-bold text-[#00B8D9]">1. CRAWL</div>
+                            <p class="text-slate-600 mt-1">Publish AI acceptable use policy &amp; enable OTel audit logs <a href="#ref-10" class="ref-tag">[10]</a>.</p>
+                        </div>
+                        <div class="bg-slate-50 p-2.5 rounded-lg">
+                            <div class="font-bold text-[#0052CC]">2. WALK</div>
+                            <p class="text-slate-600 mt-1">Automate evidence collection with named human sign-off <a href="#ref-15" class="ref-tag">[15]</a>.</p>
+                        </div>
+                        <div class="bg-slate-50 p-2.5 rounded-lg">
+                            <div class="font-bold text-[#36B37E]">3. RUN</div>
+                            <p class="text-slate-600 mt-1">Continuous runtime policy &amp; CCM verification <a href="#ref-15" class="ref-tag">[15]</a>.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-elevation p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-[#36B37E]/15 text-[#1F6E4C]">CISO Priority 03</span>
+                            <span class="text-xs font-mono-code text-slate-500">MTTD / MTTR / Fixes Merged</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-[#0A2540]">Demonstrable ROI Without Alert Theatre</h3>
+                        <p class="text-sm text-slate-600 mt-2">
+                            <strong>Practitioner Control:</strong> Scanner deduplication &amp; reachability proof <a href="#ref-17" class="ref-tag">[17]</a>, fail-closed CI gates (<code class="font-mono-code text-xs bg-slate-100 px-1 rounded">codex-security</code>) <a href="#ref-4" class="ref-tag">[4]</a>, Detection-as-Code, and deterministic code nodes.
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 mt-5 pt-4 border-t border-slate-100 text-xs">
+                        <div class="bg-slate-50 p-2.5 rounded-lg">
+                            <div class="font-bold text-[#00B8D9]">1. CRAWL</div>
+                            <p class="text-slate-600 mt-1">Lock pre-AI baselines for MTTA, MTTR, FP%, and merge rate.</p>
+                        </div>
+                        <div class="bg-slate-50 p-2.5 rounded-lg">
+                            <div class="font-bold text-[#0052CC]">2. WALK</div>
+                            <p class="text-slate-600 mt-1">Pilot 1–2 categories on <code class="font-mono-code text-[10px]">gpt-6.1-sol</code>, optimize on <code class="font-mono-code text-[10px]">gpt-5.6-luna</code> <a href="#ref-1" class="ref-tag">[1]</a>.</p>
+                        </div>
+                        <div class="bg-slate-50 p-2.5 rounded-lg">
+                            <div class="font-bold text-[#36B37E]">3. RUN</div>
+                            <p class="text-slate-600 mt-1">Scale validated workflows with category-level KPI gates (12–18 mo) <a href="#ref-18" class="ref-tag">[18]</a>.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-elevation p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-[#FF5630]/15 text-[#BF2600]">CISO Priority 04</span>
+                            <span class="text-xs font-mono-code text-slate-500">MITRE ATLAS AML.T0096 / AST10 <a href="#ref-6" class="ref-tag">[6]</a> <a href="#ref-7" class="ref-tag">[7]</a></span>
+                        </div>
+                        <h3 class="text-lg font-bold text-[#0A2540]">Resilience Against Agentic Attacks &amp; Drift</h3>
+                        <p class="text-sm text-slate-600 mt-2">
+                            <strong>Practitioner Control:</strong> Layered deterministic + LLM guardrails, <code class="font-mono-code text-xs bg-slate-100 px-1 rounded">ScriptedModel</code> CI regression gates <a href="#ref-2" class="ref-tag">[2]</a>, <code class="font-mono-code text-xs bg-slate-100 px-1 rounded">OWASP_ASI_2026</code> red teams <a href="#ref-10" class="ref-tag">[10]</a>, and AI-API C2 baselines <a href="#ref-7" class="ref-tag">[7]</a>.
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 mt-5 pt-4 border-t border-slate-100 text-xs">
+                        <div class="bg-slate-50 p-2.5 rounded-lg">
+                            <div class="font-bold text-[#00B8D9]">1. CRAWL</div>
+                            <p class="text-slate-600 mt-1">Tag incidents with MITRE ATLAS alongside ATT&amp;CK <a href="#ref-7" class="ref-tag">[7]</a>.</p>
+                        </div>
+                        <div class="bg-slate-50 p-2.5 rounded-lg">
+                            <div class="font-bold text-[#0052CC]">2. WALK</div>
+                            <p class="text-slate-600 mt-1">Enforce <code class="font-mono-code text-[10px]">ScriptedModel</code> + adversarial evals on model bumps <a href="#ref-2" class="ref-tag">[2]</a>.</p>
+                        </div>
+                        <div class="bg-slate-50 p-2.5 rounded-lg">
+                            <div class="font-bold text-[#36B37E]">3. RUN</div>
+                            <p class="text-slate-600 mt-1">Continuous purple-teaming &amp; manual analyst skill drills <a href="#ref-12" class="ref-tag">[12]</a>.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="references" class="scroll-mt-20">
+            <div class="mb-8">
+                <span class="text-xs font-bold uppercase tracking-widest text-[#0052CC]">Section 07 • Verification &amp; Primary Sources</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0A2540] mt-1">References &amp; Metric Validation Bibliography</h2>
+                <p class="text-slate-600 mt-3 max-w-4xl leading-relaxed">
+                    The supplied playbook attributes its figures, SDK versions, model rates and framework benchmarks to the references below. These claims have not been independently verified. Click any inline <span class="ref-tag">[#]</span> tag above to jump to its validating source.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="card-elevation p-6">
+                    <h3 class="text-base font-bold text-[#0052CC] uppercase tracking-wider mb-3 pb-2 border-b border-slate-100">
+                        OpenAI SDKs, Codex &amp; Agent Engineering [1–5]
+                    </h3>
+                    <ol class="list-decimal list-inside space-y-3 text-xs text-slate-700 leading-relaxed">
+                        <li id="ref-1"><strong>[1] OpenAI Developers (Nov 2026):</strong> <em>Responses API, Structured Outputs &amp; Model Pricing Reference</em>. <span class="font-mono-code text-[11px] text-[#0052CC]">[Validates: gpt-6.1-sol $2.00/$10.00 vs. gpt-5.6-luna $0.20/$1.20 per 1M tokens; 10x input / 8.3x output savings; gpt-6.2-astra]</span> <a href="https://developers.openai.com/api/docs/guides/structured-outputs" target="_blank" rel="noopener" class="text-[#0052CC] underline hover:text-[#003380]">developers.openai.com</a></li>
+                        <li id="ref-2"><strong>[2] OpenAI Agents SDK (2026):</strong> <em>Python (v0.25.0) &amp; TypeScript (v0.22.0) Guides — Guardrails, RunState HITL Approvals, MCP &amp; ScriptedModel Testing</em>. <span class="font-mono-code text-[11px] text-[#0052CC]">[Validates: SDK versions 0.25.0 Py / 0.22.0 TS; RunState; needs_approval=True]</span> <a href="https://openai.github.io/openai-agents-python/" target="_blank" rel="noopener" class="text-[#0052CC] underline hover:text-[#003380]">openai.github.io/openai-agents-python</a></li>
+                        <li id="ref-3"><strong>[3] OpenAI Developers (Sept 2026):</strong> <em>Agents API Beta &amp; OpenAIResponsesCompactionSession Guide</em>. <span class="font-mono-code text-[11px] text-[#0052CC]">[Validates: Sept 2026 Beta; gpt-6-luna default]</span> <a href="https://developers.openai.com/api/docs/guides/agents" target="_blank" rel="noopener" class="text-[#0052CC] underline hover:text-[#003380]">developers.openai.com/api/docs/guides/agents</a></li>
+                        <li id="ref-4"><strong>[4] OpenAI (2026):</strong> <em>A Practical Guide to Building Agents</em> &amp; <em>Codex CLI / Codex Cloud / Codex Security Documentation</em>. <span class="font-mono-code text-[11px] text-[#0052CC]">[Validates: --working-tree fail-closed CI exit codes; AGENTS.md; single-agent-first orchestration]</span> <a href="https://developers.openai.com/codex/security" target="_blank" rel="noopener" class="text-[#0052CC] underline hover:text-[#003380]">developers.openai.com/codex/security</a></li>
+                        <li id="ref-5"><strong>[5] OpenAI Engineering (2026):</strong> <em>Using OpenAI Codex for Security Code Reviews &amp; CI Integration</em>. <span class="font-mono-code text-[11px] text-[#0052CC]">[Validates: 30M+ commits scanned across 30,000+ codebases post-March 2026; 10x finding surge; neutral PR bot conclusions]</span> <a href="https://openai.com/index/codex-security-now-in-research-preview/" target="_blank" rel="noopener" class="text-[#0052CC] underline hover:text-[#003380]">openai.com/index/codex-security</a></li>
+                    </ol>
+                </div>
+
+                <div class="card-elevation p-6">
+                    <h3 class="text-base font-bold text-[#6554C0] uppercase tracking-wider mb-3 pb-2 border-b border-slate-100">
+                        Threat Frameworks &amp; Governance Standards [6–10]
+                    </h3>
+                    <ol class="list-decimal list-inside space-y-3 text-xs text-slate-700 leading-relaxed" start="6">
+                        <li id="ref-6"><strong>[6] OWASP GenAI Security Project (2026):</strong> <em>OWASP Top 10 for Agentic Applications (ASI01–ASI10)</em> &amp; <em>Top 10 for Agentic Supply Chains / MCP (AST01–AST10)</em>. <span class="font-mono-code text-[11px] text-[#6554C0]">[Validates: 0/10 ASI risks solved inside foundation model/prompt; ASI01–ASI10 &amp; AST10 controls]</span> <a href="https://genai.owasp.org/" target="_blank" rel="noopener" class="text-[#0052CC] underline hover:text-[#003380]">genai.owasp.org</a></li>
+                        <li id="ref-7"><strong>[7] MITRE ATLAS (v2026.09):</strong> <em>Adversarial Threat Landscape for Artificial-Intelligence Systems</em>. <span class="font-mono-code text-[11px] text-[#6554C0]">[Validates: 139 of 208 techniques tagged for Agentic AI in v2026.09; 235 total live; AML.T0096 AI-API C2]</span> <a href="https://atlas.mitre.org/" target="_blank" rel="noopener" class="text-[#0052CC] underline hover:text-[#003380]">atlas.mitre.org</a></li>
+                        <li id="ref-8"><strong>[8] NIST &amp; OWASP Control Mapping (2024–2026):</strong> <em>AI RMF 1.0, Generative AI Profile (NIST AI 600-1) &amp; SP 800-53 Rev. 5 Gap Analysis</em>. <span class="font-mono-code text-[11px] text-[#6554C0]">[Validates: 59.5% SP 800-53 coverage vs. 40.5% uncovered ASI01–ASI10 risk gap]</span> <a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener" class="text-[#0052CC] underline hover:text-[#003380]">nist.gov/itl/ai-risk-management-framework</a></li>
+                        <li id="ref-9"><strong>[9] Cloud Security Alliance (CSA, 2025–2026):</strong> <em>Agentic AI Threat Modeling Guide: MAESTRO Framework</em> &amp; <em>Non-Human Identity Best Practices</em>. <span class="font-mono-code text-[11px] text-[#6554C0]">[Validates: 5-layer decoupled control boundaries]</span> <a href="https://cloudsecurityalliance.org/" target="_blank" rel="noopener" class="text-[#0052CC] underline hover:text-[#003380]">cloudsecurityalliance.org</a></li>
+                        <li id="ref-10"><strong>[10] OpenTelemetry &amp; Confident AI (2026):</strong> <em>GenAI (gen_ai.*) &amp; MCP (mcp.*) Semantic Conventions</em>; <em>DeepEval OWASP_ASI_2026 Suite</em>. <span class="font-mono-code text-[11px] text-[#6554C0]">[Validates: gen_ai.* / mcp.* telemetry &amp; OWASP_ASI_2026 red-team evals]</span> <a href="https://opentelemetry.io/docs/specs/semconv/gen-ai/" target="_blank" rel="noopener" class="text-[#0052CC] underline hover:text-[#003380]">opentelemetry.io</a></li>
+                    </ol>
+                </div>
+
+                <div class="card-elevation p-6">
+                    <h3 class="text-base font-bold text-[#008DA6] uppercase tracking-wider mb-3 pb-2 border-b border-slate-100">
+                        Industry Benchmarks &amp; Empirical Surveys [11–15]
+                    </h3>
+                    <ol class="list-decimal list-inside space-y-3 text-xs text-slate-700 leading-relaxed" start="11">
+                        <li id="ref-11"><strong>[11] Gartner (2025–2026):</strong> <em>Predicts 2026–2027: Agentic AI Project Cancellation &amp; Governance Maturity Survey</em>. <span class="font-mono-code text-[11px] text-[#008DA6]">[Validates: 74% expected agent adoption by 2027; 21% mature governance (79% lacking); &gt;40% project cancellations by 2027; 42% pilot failure from data/tuning gaps]</span></li>
+                        <li id="ref-12"><strong>[12] SANS Institute (2025):</strong> <em>2025 SANS SOC Survey</em>. <span class="font-mono-code text-[11px] text-[#008DA6]">[Validates: 300–400 alerts/analyst/week; ~90% benign alert rate; last-place AI/ML tool satisfaction from untuned deployments]</span> <a href="https://www.sans.org/" target="_blank" rel="noopener" class="text-[#0052CC] underline hover:text-[#003380]">sans.org</a></li>
+                        <li id="ref-13"><strong>[13] CISA &amp; FBI Joint Advisory (2025–2026):</strong> <em>Principles for Secure AI System Deployment &amp; Autonomous Offensive Tool Containment</em>. <span class="font-mono-code text-[11px] text-[#008DA6]">[Validates: Autonomous red-team containment advisories]</span> <a href="https://www.cisa.gov/ai" target="_blank" rel="noopener" class="text-[#0052CC] underline hover:text-[#003380]">cisa.gov/ai</a></li>
+                        <li id="ref-14"><strong>[14] IBM Institute for Business Value &amp; Cisco AI Readiness Index (2025–2026):</strong> <em>Executive Barriers &amp; Internal AI Visibility Benchmarks</em>. <span class="font-mono-code text-[11px] text-[#008DA6]">[Validates: 25% full internal AI visibility (75% blind spot); 57% excessive cloud/SaaS permissions; ~65% (nearly two-thirds) executive security barrier]</span></li>
+                        <li id="ref-15"><strong>[15] Hyperproof &amp; Vanta GRC Benchmarks (2025–2026):</strong> <em>Continuous Controls Monitoring (CCM) Adoption Report</em>. <span class="font-mono-code text-[11px] text-[#008DA6]">[Validates: 94% leaders valuing CCM for 2025 vs. 28% implemented by 2026 (72% gap)]</span></li>
+                    </ol>
+                </div>
+
+                <div class="card-elevation p-6">
+                    <h3 class="text-base font-bold text-[#216E4E] uppercase tracking-wider mb-3 pb-2 border-b border-slate-100">
+                        Domain Architecture Case Studies &amp; Field Patterns [16–20]
+                    </h3>
+                    <ol class="list-decimal list-inside space-y-3 text-xs text-slate-700 leading-relaxed" start="16">
+                        <li id="ref-16"><strong>[16] Project Glasswing &amp; Frontier Vulnerability Research (2026):</strong> <em>Automated Reachability &amp; Exploit Verification at Scale</em>. <span class="font-mono-code text-[11px] text-[#216E4E]">[Validates: 129,000+ verified flaws and 33,000+ Critical/High in 4 months]</span></li>
+                        <li id="ref-17"><strong>[17] Daybreak Defense Factory &amp; Phoenix Security (2026):</strong> <em>Deduplicate-and-Verify Vulnerability Remediation Pipelines</em>. <span class="font-mono-code text-[11px] text-[#216E4E]">[Validates: 5 code reachability verdicts prior to PR creation]</span></li>
+                        <li id="ref-18"><strong>[18] Dropzone AI, Prophet Security &amp; Microsoft Security Copilot Studies (2025–2026):</strong> <em>Hybrid "AI SOC + Human Ally" Triage Benchmarks</em>. <span class="font-mono-code text-[11px] text-[#216E4E]">[Validates: ~30% unaided verdict accuracy; 25–40% MTTR drop at 12–18 months; 50–70% MTTA drop; 5–15% L3 improvement; 90% single-vendor noise caveat]</span></li>
+                        <li id="ref-19"><strong>[19] Trail of Bits, Lakera &amp; Invariant Labs (2025–2026):</strong> <em>MCP Tool Poisoning, Rug-Pull Attacks &amp; Human-Agent Trust Exploitation (ASI09)</em>. <span class="font-mono-code text-[11px] text-[#216E4E]">[Validates: Indirect prompt injection &amp; ASI09 approval fatigue mechanics]</span></li>
+                        <li id="ref-20"><strong>[20] OAuth / IETF Workload Identity WG &amp; Astrix Security (2026):</strong> <em>Non-Human Identity (NHI) Lifecycle, RFC 8693 Token Exchange &amp; Scope Attenuation</em>. <span class="font-mono-code text-[11px] text-[#216E4E]">[Validates: Per-agent NHI Client IDs &amp; user ∩ agent scope intersection]</span></li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-[#0A2540] text-slate-300 py-10 border-t border-[#0052CC]/40 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+                <div class="font-bold text-white text-sm">Agentic Security Engineering Playbook</div>
+                <p class="text-xs text-slate-400 mt-1">Earning autonomy through empirical baselines, typed boundaries, least-privilege NHIs, and human oversight.</p>
+            </div>
+            <div class="text-xs text-slate-400">
+                Figures attributed to References [1]–[20]; independent verification pending • OpenAI, OWASP ASI01–ASI10 &amp; AST10, MITRE ATLAS
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function wrapLabel(label, maxLen = 16) {
+            if (typeof label !== 'string' || label.length <= maxLen) return label;
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = '';
+            for (const word of words) {
+                if ((currentLine + ' ' + word).trim().length <= maxLen) {
+                    currentLine = (currentLine + ' ' + word).trim();
+                } else {
+                    if (currentLine) lines.push(currentLine);
+                    currentLine = word;
+                }
+            }
+            if (currentLine) lines.push(currentLine);
+            return lines;
+        }
+
+        const sharedTooltipConfig = {
+            callbacks: {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    if (Array.isArray(label)) {
+                        return label.join(' ');
+                    } else {
+                        return label;
+                    }
+                }
+            }
+        };
+
+        const ctxGov = document.getElementById('governanceGapChart').getContext('2d');
+        new Chart(ctxGov, {
+            type: 'bar',
+            data: {
+                labels: [
+                    wrapLabel('Expected Agent Adoption 2027 [11]'),
+                    wrapLabel('Mature AI Governance Today [11]'),
+                    wrapLabel('Full Internal AI Visibility [14]'),
+                    wrapLabel('Leaders Valuing CCM for 2025 [15]'),
+                    wrapLabel('CCM Implemented by 2026 [15]')
+                ],
+                datasets: [{
+                    label: 'Enterprise Percentage (%)',
+                    data: [74, 21, 25, 94, 28],
+                    backgroundColor: ['#0052CC', '#FF5630', '#FFAB00', '#00B8D9', '#36B37E'],
+                    borderRadius: 6,
+                    barThickness: 28
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: sharedTooltipConfig
+                },
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        max: 100,
+                        grid: { color: '#E2E8F0' },
+                        ticks: { callback: val => val + '%', font: { size: 11 } }
+                    },
+                    y: {
+                        grid: { display: false },
+                        ticks: { font: { size: 11, weight: '600' }, color: '#0F172A' }
+                    }
+                }
+            }
+        });
+
+        const ctxRoi = document.getElementById('roiRealityChart').getContext('2d');
+        new Chart(ctxRoi, {
+            type: 'bar',
+            data: {
+                labels: [
+                    wrapLabel('Unaided AI Verdict Accuracy [18]'),
+                    wrapLabel('Realistic MTTR Drop 12-18 Mo [18]'),
+                    wrapLabel('Mean Time to Acknowledge Drop [18]'),
+                    wrapLabel('Level 3 Complex Escalation Gain [18]')
+                ],
+                datasets: [
+                    {
+                        label: 'Conservative / Baseline (%) [18]',
+                        data: [30, 25, 50, 5],
+                        backgroundColor: '#0052CC',
+                        borderRadius: 4
+                    },
+                    {
+                        label: 'Upper Maturity Bound (%) [18]',
+                        data: [30, 40, 70, 15],
+                        backgroundColor: '#00B8D9',
+                        borderRadius: 4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } },
+                    tooltip: sharedTooltipConfig
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 85,
+                        grid: { color: '#E2E8F0' },
+                        ticks: { callback: val => val + '%', font: { size: 11 } }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: { font: { size: 11, weight: '600' }, color: '#0F172A' }
+                    }
+                }
+            }
+        });
+
+        const ctxNist = document.getElementById('nistCoverageChart').getContext('2d');
+        new Chart(ctxNist, {
+            type: 'doughnut',
+            data: {
+                labels: [
+                    wrapLabel('Covered by NIST SP 800-53 (59.5%) [8]'),
+                    wrapLabel('Uncovered ASI01-ASI10 Gap (40.5%) [8]')
+                ],
+                datasets: [{
+                    data: [59.5, 40.5],
+                    backgroundColor: ['#0052CC', '#FF5630'],
+                    borderWidth: 2,
+                    borderColor: '#FFFFFF'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '66%',
+                plugins: {
+                    legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } },
+                    tooltip: sharedTooltipConfig
+                }
+            }
+        });
+
+        const ctxCost = document.getElementById('modelCostChart').getContext('2d');
+        new Chart(ctxCost, {
+            type: 'bar',
+            data: {
+                labels: [
+                    wrapLabel('gpt-6.1-sol Frontier Tier [1]'),
+                    wrapLabel('gpt-5.6-luna Optimized Tier [1]')
+                ],
+                datasets: [
+                    {
+                        label: 'Input ($ / 1M Tokens) [1]',
+                        data: [2.00, 0.20],
+                        backgroundColor: '#0052CC',
+                        borderRadius: 4
+                    },
+                    {
+                        label: 'Output ($ / 1M Tokens) [1]',
+                        data: [10.00, 1.20],
+                        backgroundColor: '#36B37E',
+                        borderRadius: 4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom', labels: { boxWidth: 11, font: { size: 11 } } },
+                    tooltip: sharedTooltipConfig
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: '#E2E8F0' },
+                        ticks: { callback: val => '$' + val.toFixed(2), font: { size: 11 } }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: { font: { size: 11, weight: '600' }, color: '#0F172A' }
+                    }
+                }
+            }
+        });
+
+        const ctxReg = document.getElementById('regEnforcementChart').getContext('2d');
+        new Chart(ctxReg, {
+            type: 'bar',
+            data: {
+                labels: [
+                    wrapLabel('NIST 800-53 vs OWASP ASI [8]'),
+                    wrapLabel('CCM Desired vs Implemented [15]'),
+                    wrapLabel('AI Governance Maturity [11]'),
+                    wrapLabel('Internal AI Visibility [14]')
+                ],
+                datasets: [
+                    {
+                        label: 'Covered / Enforced (%)',
+                        data: [59.5, 28, 21, 25],
+                        backgroundColor: '#0052CC',
+                        borderRadius: 4
+                    },
+                    {
+                        label: 'Uncovered Gap / Blind Spot (%)',
+                        data: [40.5, 72, 79, 75],
+                        backgroundColor: '#FF5630',
+                        borderRadius: 4
+                    }
+                ]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom', labels: { boxWidth: 11, font: { size: 11 } } },
+                    tooltip: sharedTooltipConfig
+                },
+                scales: {
+                    x: {
+                        stacked: true,
+                        beginAtZero: true,
+                        max: 100,
+                        grid: { color: '#E2E8F0' },
+                        ticks: { callback: val => val + '%', font: { size: 11 } }
+                    },
+                    y: {
+                        stacked: true,
+                        grid: { display: false },
+                        ticks: { font: { size: 11, weight: '600' }, color: '#0F172A' }
+                    }
+                }
+            }
+        });
+
+        const radarData = [
+            {
+                type: 'scatterpolar',
+                r: [95, 90, 95, 90, 95, 95, 100],
+                theta: [
+                    'Success KPIs [11]',
+                    'Sanitized Data [14]',
+                    'Workflow Gates [4]',
+                    'Adversarial Evals [10]',
+                    'NHI & Egress [20]',
+                    'Turn/Tool Quotas [2]',
+                    'HITL Approvals [2]'
+                ],
+                fill: 'toself',
+                name: 'Production-Ready Walk Pilot (Rubric Target) [4][6]',
+                fillcolor: 'rgba(0, 82, 204, 0.22)',
+                line: { color: '#0052CC', width: 2.5 },
+                marker: { color: '#0052CC', size: 7 }
+            },
+            {
+                type: 'scatterpolar',
+                r: [40, 45, 50, 25, 30, 35, 30],
+                theta: [
+                    'Success KPIs [11]',
+                    'Sanitized Data [14]',
+                    'Workflow Gates [4]',
+                    'Adversarial Evals [10]',
+                    'NHI & Egress [20]',
+                    'Turn/Tool Quotas [2]',
+                    'HITL Approvals [2]'
+                ],
+                fill: 'toself',
+                name: 'Under-Scoped Fragile PoC (Baseline Risk) [11]',
+                fillcolor: 'rgba(255, 86, 48, 0.18)',
+                line: { color: '#FF5630', width: 2, dash: 'dash' },
+                marker: { color: '#FF5630', size: 6 }
+            }
+        ];
+
+        const radarLayout = {
+            polar: {
+                radialaxis: {
+                    visible: true,
+                    range: [0, 100],
+                    tickfont: { size: 10, color: '#64748B' },
+                    gridcolor: '#E2E8F0'
+                },
+                angularaxis: {
+                    tickfont: { size: 11, color: '#0F172A', family: 'Inter, sans-serif' },
+                    gridcolor: '#E2E8F0'
+                },
+                bgcolor: '#F8FAFC'
+            },
+            showlegend: true,
+            legend: { orientation: 'h', y: -0.15, x: 0.5, xanchor: 'center', font: { size: 11 } },
+            margin: { t: 30, b: 55, l: 55, r: 55 },
+            paper_bgcolor: '#FFFFFF'
+        };
+
+        Plotly.newPlot('pilotRadarPlot', radarData, radarLayout, { responsive: true, displayModeBar: false });
+
+        const domainDetails = {
+            appsec: {
+                title: 'Application Security (AppSec)',
+                bottleneck: 'Finding volume outpaces triage capacity (10x monthly surge in AI-assisted repos <a href="#ref-5" class="ref-tag">[5]</a>); advisory PR comments fail to enforce merge standards.',
+                shift: 'Measure fixes merged rather than findings filed. Pair deterministic SAST with semantic LLM review and fail-closed CI exit codes <a href="#ref-4" class="ref-tag">[4]</a>.',
+                pattern: 'Codex Security (--working-tree pre-commit with documented failure exit codes) alongside Semgrep, Snyk, or Codacy in GitHub branch protection <a href="#ref-4" class="ref-tag">[4]</a> <a href="#ref-5" class="ref-tag">[5]</a>.',
+                caveat: 'Competing AI PR bots (CodeRabbit, Cursor Bugbot, Claude Code Review) default to non-blocking neutral conclusions on errors/timeouts <a href="#ref-5" class="ref-tag">[5]</a>.'
+            },
+            devsecops: {
+                title: 'DevSecOps & CI/CD Pipelines',
+                bottleneck: 'Coding agents introduce runtime regressions in untested repositories and load unvetted third-party MCP skills <a href="#ref-4" class="ref-tag">[4]</a> <a href="#ref-6" class="ref-tag">[6]</a>.',
+                shift: 'Require AGENTS.md specs, mature unit/integration test suites, internet-disabled execution containers, and OWASP AST10 skill vetting <a href="#ref-4" class="ref-tag">[4]</a> <a href="#ref-6" class="ref-tag">[6]</a>.',
+                pattern: 'Codex Cloud / CLI (@openai/codex) operating in MCP server mode or CI-wired Codex GitHub Action inside ephemeral sandboxes <a href="#ref-4" class="ref-tag">[4]</a>.',
+                caveat: 'Codex is a weak high-level software architect; constrain it strictly to implementing pre-decided specifications <a href="#ref-4" class="ref-tag">[4]</a>.'
+            },
+            vuln: {
+                title: 'Vulnerability Management',
+                bottleneck: 'Multiple scanners file duplicate tickets; CVE-keyed trackers miss pre-CVE fixes; remediation agents waste tokens on unreachable code paths <a href="#ref-17" class="ref-tag">[17]</a>.',
+                shift: 'Deduplicate alerts, verify code reachability, and assign owners before AI patching; track compensating controls without prematurely closing flaws <a href="#ref-17" class="ref-tag">[17]</a>.',
+                pattern: 'Daybreak Defense Factory & Phoenix Security pattern: ingest scanner feeds and emit 5 code verdicts with file/line/reachability proof <a href="#ref-17" class="ref-tag">[17]</a>.',
+                caveat: 'Human engineering review remains mandatory at PR merge to prevent silent functional regressions <a href="#ref-17" class="ref-tag">[17]</a>.'
+            },
+            soc: {
+                title: 'SOC & Incident Response',
+                bottleneck: '300–400 alerts/analyst/week (~90% benign); AI/ML tools ranked dead last in 2025 SANS SOC satisfaction due to out-of-box deployment <a href="#ref-12" class="ref-tag">[12]</a>.',
+                shift: 'Separate deterministic log enrichment (code nodes) from advisory triage (LLM); track containment MTTR and run manual analyst skill rotations <a href="#ref-12" class="ref-tag">[12]</a> <a href="#ref-18" class="ref-tag">[18]</a>.',
+                pattern: 'Hybrid "AI SOC + Human Ally" built with OpenAI Responses/Agents SDK integrated with SIEM/EDR query scripts and HITL containment gates <a href="#ref-2" class="ref-tag">[2]</a> <a href="#ref-18" class="ref-tag">[18]</a>.',
+                caveat: 'Unaided AI verdicts average ~30% accuracy on consequential cases; realistic MTTR reduction is 25–40% at 12–18 months <a href="#ref-18" class="ref-tag">[18]</a>.'
+            },
+            detection: {
+                title: 'Detection Engineering',
+                bottleneck: 'Unversioned ad-hoc SIEM queries drive alert fatigue; traditional network rules miss covert AI-API Command & Control (AML.T0096) <a href="#ref-7" class="ref-tag">[7]</a>.',
+                shift: 'Enforce Detection-as-Code with peer PR reviews and CI telemetry replay; build behavioral baselines for AI service API traffic <a href="#ref-7" class="ref-tag">[7]</a>.',
+                pattern: 'Codex/Agents drafting Sigma or SPL rules tested via CI against historic and synthetic telemetry before Splunk/Sentinel/Elastic deploy <a href="#ref-4" class="ref-tag">[4]</a>.',
+                caveat: 'Headline 90% alert-noise reduction metrics stem from single vendor case studies rather than industry-wide longitudinal benchmarks <a href="#ref-18" class="ref-tag">[18]</a>.'
+            },
+            redteam: {
+                title: 'Offensive Security & Red Teaming',
+                bottleneck: 'Single-turn prompt jailbreak tests miss multi-step tool abuse, delegation hijacking, and persistent memory poisoning <a href="#ref-6" class="ref-tag">[6]</a>.',
+                shift: 'Shift to multi-turn autonomous exploit exercises mapped to OWASP ASI01–ASI10 and chained MITRE ATT&CK + ATLAS paths <a href="#ref-6" class="ref-tag">[6]</a> <a href="#ref-7" class="ref-tag">[7]</a>.',
+                pattern: 'Dual-model exploit verification (e.g., Codex exploit synthesis + secondary validator) and deepeval OWASP_ASI_2026 evaluation suites <a href="#ref-10" class="ref-tag">[10]</a>.',
+                caveat: 'CISA/FBI advisories highlight severe containment risks; public literature lacks standardized autonomous containment benchmarks <a href="#ref-13" class="ref-tag">[13]</a>.'
+            },
+            cloud: {
+                title: 'Cloud Security & Data Protection',
+                bottleneck: 'Excessive cloud/SaaS permissions (cited by 57% of enterprises <a href="#ref-14" class="ref-tag">[14]</a>) turn passive oversharing into active data leakage during AI grounding.',
+                shift: 'Enforce sensitivity labeling prior to RAG ingestion, zero ambient host credentials, ephemeral disk storage, and deny-by-default egress <a href="#ref-4" class="ref-tag">[4]</a> <a href="#ref-9" class="ref-tag">[9]</a>.',
+                pattern: 'OpenAI Terraform provider, AWS Bedrock/GovCloud gateways, and Microsoft Purview-style data classification gating retrieval <a href="#ref-9" class="ref-tag">[9]</a>.',
+                caveat: 'Independent quantitative ROI benchmarks for autonomous agentic cloud posture remediation remain scarce <a href="#ref-11" class="ref-tag">[11]</a>.'
+            },
+            iam: {
+                title: 'Identity (IAM & Non-Human Identities)',
+                bottleneck: 'Agents share human sessions or static service accounts, inheriting excessive permissions across autonomous delegation chains (ASI03) <a href="#ref-6" class="ref-tag">[6]</a> <a href="#ref-20" class="ref-tag">[20]</a>.',
+                shift: 'Issue managed NHI Client IDs per agent; compute user ∩ agent scope intersection server-side; HITL-gate all identity mutations <a href="#ref-20" class="ref-tag">[20]</a>.',
+                pattern: 'Dedicated agent OAuth/workload identities, signed inter-agent transport, and a single-action identity kill switch <a href="#ref-20" class="ref-tag">[20]</a>.',
+                caveat: 'Current CIEM agentic governance models are largely architectural; empirical effectiveness benchmarks are still emerging <a href="#ref-20" class="ref-tag">[20]</a>.'
+            },
+            grc: {
+                title: 'GRC & Continuous Controls Monitoring',
+                bottleneck: 'Quarterly manual screenshot collection; 94% of leaders valued CCM for 2025, yet only 28% implemented it by 2026 <a href="#ref-15" class="ref-tag">[15]</a>.',
+                shift: 'Adopt runtime Evidence-as-Code, grounded regulatory crosswalking, and immutable audit trails across NIST 800-53, ISO 27001, DORA & EU AI Act <a href="#ref-8" class="ref-tag">[8]</a> <a href="#ref-15" class="ref-tag">[15]</a>.',
+                pattern: 'Structured outputs mapping live telemetry to control frameworks with named human reviewers signing off on exceptions <a href="#ref-1" class="ref-tag">[1]</a> <a href="#ref-15" class="ref-tag">[15]</a>.',
+                caveat: 'NIST SP 800-53 covers only 59.5% of OWASP ASI01–ASI10 (40.5% gap) <a href="#ref-8" class="ref-tag">[8]</a>; risk acceptance and auditor sign-off remain strictly human.'
+            }
+        };
+
+        function renderDomain(key) {
+            const d = domainDetails[key];
+            const panel = document.getElementById('domainDetailPanel');
+            panel.innerHTML = `
+                <div class="bg-[#F4F7FA] p-5 rounded-xl border border-slate-200">
+                    <div class="text-xs font-bold uppercase tracking-wider text-[#FF5630] mb-1">Legacy Discovery Bottleneck</div>
+                    <h4 class="text-lg font-extrabold text-[#0A2540] mb-2">${d.title}</h4>
+                    <p class="text-sm text-slate-700 leading-relaxed mb-4">${d.bottleneck}</p>
+                    <div class="text-xs font-bold uppercase tracking-wider text-[#0052CC] mb-1">Required Best-Practice Shift</div>
+                    <p class="text-sm text-slate-800 font-medium leading-relaxed">${d.shift}</p>
+                </div>
+                <div class="bg-[#F4F7FA] p-5 rounded-xl border border-slate-200 flex flex-col justify-between">
+                    <div>
+                        <div class="text-xs font-bold uppercase tracking-wider text-[#36B37E] mb-1">OpenAI &amp; Ecosystem Pattern</div>
+                        <p class="text-sm text-slate-800 font-medium leading-relaxed mb-4">${d.pattern}</p>
+                    </div>
+                    <div class="bg-white p-3.5 rounded-lg border-l-4 border-[#FFAB00]">
+                        <div class="text-[11px] font-bold uppercase tracking-wider text-[#B27700] mb-0.5">Empirical Caveat &amp; Evidence Guardrail</div>
+                        <p class="text-xs text-slate-600 leading-relaxed">${d.caveat}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        renderDomain('appsec');
+
+        document.querySelectorAll('.domain-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.domain-btn').forEach(b => {
+                    b.classList.remove('active', 'bg-[#0052CC]', 'text-white');
+                    b.classList.add('bg-slate-100', 'text-slate-700');
+                });
+                btn.classList.add('active', 'bg-[#0052CC]', 'text-white');
+                btn.classList.remove('bg-slate-100', 'text-slate-700');
+                renderDomain(btn.getAttribute('data-domain'));
+            });
+        });
+    </script>
+</body>
+</html>
